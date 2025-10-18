@@ -7,8 +7,15 @@ public class MainFrame extends JFrame {
 
     // Buduća polja za sve komponente view-a na glavnom prozoru
 
-    public MainFrame() {
+    private static MainFrame mainFrame;
+
+    private MainFrame() {
         initialize();
+    }
+
+    public static MainFrame getInstance(){
+        if(mainFrame == null) return new MainFrame();
+        return mainFrame;
     }
 
     private void initialize() {
