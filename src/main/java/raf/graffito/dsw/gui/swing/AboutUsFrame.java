@@ -13,7 +13,7 @@ public class AboutUsFrame extends JFrame{
         JPanel mainPanel = new JPanel(new GridLayout(1, 2, 10, 0));
 
         mainPanel.add(memberPanel("Dusan Janjusevic SI 18/2024", "/images/dusan.png"));
-        mainPanel.add(memberPanel("Vuk Sikic RN 80/2025", "/images/vuk.png"));
+        mainPanel.add(memberPanel("Vuk Sikic RN 84/2025", "/images/vuk.png"));
         add(mainPanel);
         setVisible(true);
     }
