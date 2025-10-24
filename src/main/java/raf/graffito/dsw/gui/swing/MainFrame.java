@@ -14,7 +14,8 @@ public class MainFrame extends JFrame {
     }
 
     public static MainFrame getInstance(){
-        if(mainFrame == null) return new MainFrame();
+        if(mainFrame == null)
+            mainFrame = new MainFrame();
         return mainFrame;
     }
 
