@@ -12,7 +12,7 @@ public class ApplicationFramework {
 
     public static ApplicationFramework getInstance(){
         if(applicationFramework == null)
-            return  new ApplicationFramework();
+            applicationFramework = new ApplicationFramework();
         return applicationFramework;
     }
 
