@@ -1,6 +1,6 @@
 package raf.graffito.dsw.core;
 
-public interface Subsciber {
+public interface Subscriber {
     void onMessage(Message message);
 }
 
