@@ -6,4 +6,10 @@ public class GraffLeaf extends GraffNode{
         super(name);
     }
 
+    @Override
+    public GraffNode findByName(String name) {
+        if(this.getName().equals(name)) return this;
+        return null;
+    }
+
 }

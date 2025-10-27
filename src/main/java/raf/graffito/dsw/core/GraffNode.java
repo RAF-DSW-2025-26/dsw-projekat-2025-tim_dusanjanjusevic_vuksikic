@@ -9,4 +9,7 @@ public abstract class GraffNode {
     public String getName() {
         return name;
     }
+
+
+    public abstract GraffNode findByName(String name);
 }
