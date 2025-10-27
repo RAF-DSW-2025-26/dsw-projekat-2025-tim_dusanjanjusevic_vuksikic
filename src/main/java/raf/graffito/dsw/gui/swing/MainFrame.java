@@ -1,16 +1,22 @@
 package raf.graffito.dsw.gui.swing;
 
+import raf.graffito.dsw.core.ApplicationFramework;
+import raf.graffito.dsw.core.Message;
+import raf.graffito.dsw.core.Subscriber;
+
 import javax.swing.*;
 import java.awt.*;
 
-public class MainFrame extends JFrame {
+public class MainFrame extends JFrame implements Subscriber {
 
     // Buduća polja za sve komponente view-a na glavnom prozoru
 
     private static MainFrame mainFrame;
 
+
     private MainFrame() {
         initialize();
+        ApplicationFramework.getInstance().getMessageGenerator().subscribe(this); // MainFrame se pretplacuje na MessageGenerator da bi primao sistemske poruke
     }
 
     public static MainFrame getInstance(){
@@ -34,5 +40,10 @@ public class MainFrame extends JFrame {
 
         MyToolBar toolBar = new MyToolBar(); // Kreiranje toolbar-a
         add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
+    }
+
+    @Override
+    public void onMessage(Message message) {
+
     }
 }
