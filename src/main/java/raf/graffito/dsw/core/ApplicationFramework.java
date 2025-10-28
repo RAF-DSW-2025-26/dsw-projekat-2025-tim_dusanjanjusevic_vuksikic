@@ -9,7 +9,6 @@ public class ApplicationFramework {
 
     private ApplicationFramework(){
         messageGenerator = new MessageGenerator();
-        initialize();
     }
 
     public static ApplicationFramework getInstance(){
