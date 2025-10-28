@@ -1,6 +1,6 @@
 package raf.graffito.dsw;
 
-import raf.graffito.dsw.core.MessageGenerator;
+import raf.graffito.dsw.core.*;
 
 public class TestClass {
     public static void main(String[] args) {
