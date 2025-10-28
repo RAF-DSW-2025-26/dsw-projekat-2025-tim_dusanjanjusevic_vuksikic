@@ -31,4 +31,7 @@ public class GraffNodeComposite extends GraffNode{
         return null;
     }
 
+    public List<GraffNode> getChildren() {
+        return children;
+    }
 }
