@@ -3,6 +3,8 @@ package raf.graffito.dsw.gui.swing;
 import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.Message;
 import raf.graffito.dsw.core.Subscriber;
+import raf.graffito.dsw.core.tree.GraffTree;
+import raf.graffito.dsw.core.tree.GraffTreeImplementation;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,7 +14,7 @@ public class MainFrame extends JFrame implements Subscriber {
     // Buduća polja za sve komponente view-a na glavnom prozoru
 
     private static MainFrame mainFrame;
-
+    private GraffTree graffTree;
 
     private MainFrame() {
         initialize();
@@ -26,6 +28,7 @@ public class MainFrame extends JFrame implements Subscriber {
     }
 
     private void initialize() {
+        graffTree = new GraffTreeImplementation();
         Toolkit kit = Toolkit.getDefaultToolkit(); // Toolkit omogućava interakciju sa platformom
         Dimension screenSize = kit.getScreenSize(); // Veličina ekrana
         int screenHeight = screenSize.height;
@@ -40,6 +43,15 @@ public class MainFrame extends JFrame implements Subscriber {
 
         MyToolBar toolBar = new MyToolBar(); // Kreiranje toolbar-a
         add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
+
+        JPanel desktop = new JPanel();
+        JTree workspace = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepository().getWorkspace());
+        JScrollPane scroll=new JScrollPane(workspace);
+        scroll.setMinimumSize(new Dimension(200,150));
+        JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
+        getContentPane().add(split,BorderLayout.CENTER);
+        split.setDividerLocation(250);
+        split.setOneTouchExpandable(true);
     }
 
     @Override
