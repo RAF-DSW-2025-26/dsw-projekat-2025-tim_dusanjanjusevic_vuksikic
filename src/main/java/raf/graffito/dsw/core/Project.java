@@ -15,10 +15,15 @@ public class Project extends GraffNodeComposite{
     @Override
     public void addNode(GraffNode node) {
         if(node instanceof Slide || node instanceof Presentation){
-            super.addNode(node);
+            super.getChildren().add(node);
             number++;
         }
         else System.out.println("Projekat moze sadrzati samo slajdove ili prezentacije!");
+    }
+
+    @Override
+    public void removeNode(GraffNode node) {
+        getChildren().remove(node);
     }
 
     public boolean isValid(){

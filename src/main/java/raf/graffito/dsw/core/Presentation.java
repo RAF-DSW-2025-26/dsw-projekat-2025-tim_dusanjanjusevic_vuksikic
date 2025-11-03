@@ -9,10 +9,15 @@ public class Presentation extends GraffNodeComposite{
     @Override
     public void addNode(GraffNode node){
         if(node instanceof Slide){
-            super.addNode(node);
+            super.getChildren().add(this);
         }
         else {
             System.out.println("Prezentacija moze da sadrzi samo slajdove!");
         }
+    }
+
+    @Override
+    public void removeNode(GraffNode node) {
+        getChildren().remove(node);
     }
 }

@@ -9,6 +9,11 @@ public class Workspace extends GraffNodeComposite{
     public void addNode(GraffNode node) {
         if(!(node instanceof Project))
             throw new IllegalArgumentException("Workspace moze da sadrzi samo projekte");
-        super.addNode(node);
+        getChildren().add(node);
+    }
+
+    @Override
+    public void removeNode(GraffNode node) {
+        getChildren().remove(node);
     }
 }
