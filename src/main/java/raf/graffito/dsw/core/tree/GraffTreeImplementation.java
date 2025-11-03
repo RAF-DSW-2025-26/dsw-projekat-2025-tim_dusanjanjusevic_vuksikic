@@ -4,10 +4,12 @@ import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.view.*;
 import raf.graffito.dsw.core.tree.model.*;
 import raf.graffito.dsw.core.tree.controller.*;
+import raf.graffito.dsw.gui.swing.DialogFrame;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import java.util.Random;
 
 public class GraffTreeImplementation implements GraffTree{
 
@@ -24,23 +26,61 @@ public class GraffTreeImplementation implements GraffTree{
 
     @Override
     public GraffNode createChild(GraffNode parent) {
+        Random random = new Random();
+        if(parent instanceof Workspace){
+            return new Project("Projekat " + random.nextInt() % 1001, "Projekat " + random.nextInt() % 1001, "Autor: " + random.nextInt() % 1001);
+        }
+        if (parent instanceof Project) {
+            DialogFrame dialog = new DialogFrame(null);
+            dialog.setVisible(true);
+
+            String selected = dialog.getSelectedType();
+
+            if (selected == null) return null;
+
+            if (selected.equals("presentation")) {
+                return new Presentation("Prezentacija " + random.nextInt() % 1001);
+            } else if (selected.equals("slide")) {
+                return new Slide("Slajd " + random.nextInt() % 1001);
+            } else {
+                return null;
+            }
+        }
+
+        if(parent instanceof Presentation){
+            return new Slide("Novi slajd" + random.nextInt() % 1001);
+        }
+
         return null;
     }
 
     @Override
-    public void addChild(GraffTreeItem parent, GraffTreeItem child) {
-        if (!(parent.getGraffNode() instanceof GraffNodeComposite)) {
-            ApplicationFramework.getInstance().getMessageGenerator().error("Ne mozete dodati slide na slide!");
+    public void addChild(GraffTreeItem parent) {
+        if(parent == null){
+            ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste dodali novi!");
         }
+        if (!(parent.getGraffNode() instanceof GraffNodeComposite)) {
+            ApplicationFramework.getInstance().getMessageGenerator().info("Ne mozete dodati slide na slide!");
+        }
+        GraffNode child = createChild(parent.getGraffNode());
+        parent.add(new GraffTreeItem(child));
+        ((GraffNodeComposite) parent.getGraffNode()).addNode(child);
+        treeView.expandPath(treeView.getSelectionPath());
+        SwingUtilities.updateComponentTreeUI(treeView);
     }
 
     @Override
-    public void removeNode(DefaultMutableTreeNode node) {
+    public void removeNode(GraffNode node) {
 
     }
 
     @Override
     public void renameNode(DefaultMutableTreeNode node, String newName) {
 
+    }
+
+    @Override
+    public GraffTreeItem getSelectedNode() {
+        return (GraffTreeItem) treeView.getLastSelectedPathComponent();
     }
 }

@@ -1,20 +1,18 @@
 package raf.graffito.dsw.controller;
 
+import lombok.Getter;
+
+@Getter
 public class ActionManager {
 
     private ExitAction exitAction;
     private AboutUsAction aboutUsAction;
+    private NewNodeAction newNodeAction;
 
     public ActionManager() {
         this.exitAction = new ExitAction();
         this.aboutUsAction = new AboutUsAction();
+        this.newNodeAction = new NewNodeAction();
     }
 
-    public ExitAction getExitAction() {
-        return exitAction;
-    }
-
-    public AboutUsAction getAboutUsAction() {
-        return aboutUsAction;
-    }
 }

@@ -11,7 +11,8 @@ import javax.swing.tree.*;
 public interface GraffTree {
     GraffTreeView generateTree(Workspace workspace);
     GraffNode createChild(GraffNode parent);
-    void addChild(GraffTreeItem parent, GraffTreeItem child);
-    void removeNode(DefaultMutableTreeNode node);
+    void addChild(GraffTreeItem parent);
+    void removeNode(GraffNode node);
     void renameNode(DefaultMutableTreeNode node, String newName);
+    GraffTreeItem getSelectedNode();
 }
