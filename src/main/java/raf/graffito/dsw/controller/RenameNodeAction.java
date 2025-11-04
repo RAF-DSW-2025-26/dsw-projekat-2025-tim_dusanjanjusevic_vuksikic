@@ -1,5 +1,6 @@
 package raf.graffito.dsw.controller;
 
+import com.sun.tools.javac.Main;
 import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
@@ -9,6 +10,7 @@ import javax.swing.*;
 import javax.swing.tree.TreePath;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.nio.channels.SelectionKey;
 
 public class RenameNodeAction extends AbstractGraffAction{
 
@@ -29,13 +31,6 @@ public class RenameNodeAction extends AbstractGraffAction{
             ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste promenili ime!");
             return;
         }
-
-        TreePath path = new TreePath(selected.getPath());
-        JTree tree = MainFrame.getInstance().getGraffTreeView();
-
-        tree.setSelectionPath(path);
-        tree.scrollPathToVisible(path);
-        tree.requestFocusInWindow();
-        tree.startEditingAtPath(path);
+        MainFrame.getInstance().getGraffTree().renameNode(selected);
     }
 }

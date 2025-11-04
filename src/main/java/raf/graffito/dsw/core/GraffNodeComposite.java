@@ -14,9 +14,7 @@ public abstract class GraffNodeComposite extends GraffNode{
 
     public abstract void addNode(GraffNode node);
 
-    public void removeNode(GraffNode node){
-        children.remove(node);
-    }
+    public abstract void removeNode(GraffNode node);
 
     @Override
     public GraffNode findByName(String name) {

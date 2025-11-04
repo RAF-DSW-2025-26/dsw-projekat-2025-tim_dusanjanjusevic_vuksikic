@@ -1,5 +1,8 @@
 package raf.graffito.dsw.core;
 
+import lombok.Getter;
+
+@Getter
 public class Project extends GraffNodeComposite{
     private String title;
     private String author;
@@ -29,15 +32,8 @@ public class Project extends GraffNodeComposite{
         return false;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public int getNumber() {
-        return number;
+    @Override
+    public void removeNode(GraffNode node) {
+        super.getChildren().remove(node);
     }
 }
