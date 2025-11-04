@@ -1,6 +1,7 @@
 package raf.graffito.dsw.controller;
 
 import raf.graffito.dsw.core.ApplicationFramework;
+import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 import raf.graffito.dsw.gui.swing.MainFrame;
 
@@ -32,7 +33,6 @@ public class DeleteNodeAction extends AbstractGraffAction {
             ApplicationFramework.getInstance().getMessageGenerator().error("Ne mozete obrisati korenski cvor!");
             return;
         }
-        DefaultTreeModel model = (DefaultTreeModel) tree.getModel();
-        model.removeNodeFromParent(selected);
+        MainFrame.getInstance().getGraffTree().removeNode(selected);
     }
 }

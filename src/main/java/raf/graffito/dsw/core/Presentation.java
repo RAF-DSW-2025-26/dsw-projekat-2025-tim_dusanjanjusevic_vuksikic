@@ -6,17 +6,9 @@ import java.util.stream.Collectors;
 
 public class Presentation extends GraffNodeComposite{
 
-    private final String title;
-    private final String author;
-    private final String description;
-    private final LocalDateTime createdAt;
 
-    public Presentation(String name, String title, String author, String description, LocalDateTime createdAt) {
+    public Presentation(String name) {
         super(name);
-        this.title = title;
-        this.author = author;
-        this.description = description;
-        this.createdAt = createdAt;
     }
 
 
@@ -30,26 +22,8 @@ public class Presentation extends GraffNodeComposite{
         }
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public List<Slide> getSlides(){
-        return getChildren().stream()
-                .filter(child -> child instanceof Slide)
-                .map(child -> (Slide) child)
-                .collect(Collectors.toList());
+    @Override
+    public void removeNode(GraffNode node) {
+        super.getChildren().remove(node);
     }
 }
