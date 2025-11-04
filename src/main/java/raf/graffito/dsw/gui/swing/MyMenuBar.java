@@ -17,6 +17,7 @@ public class MyMenuBar extends JMenuBar {
         fileMenu.add(actionManager.getAboutUsAction());
         fileMenu.add(actionManager.getNewNodeAction());
         fileMenu.add(actionManager.getRenameNodeAction());
+        fileMenu.add(actionManager.getDeleteNodeAction());
         add(fileMenu);
     }
 }

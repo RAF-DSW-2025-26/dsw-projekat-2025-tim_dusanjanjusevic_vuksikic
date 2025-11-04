@@ -1,5 +1,6 @@
 package raf.graffito.dsw.controller;
 
+import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 import raf.graffito.dsw.gui.swing.MainFrame;
 
@@ -21,6 +22,9 @@ public class NewNodeAction extends AbstractGraffAction {
 
     public void actionPerformed(ActionEvent arg0) {
         GraffTreeItem selected = (GraffTreeItem) MainFrame.getInstance().getGraffTree().getSelectedNode();
+        if(selected == null){
+            ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste dodali novi!");
+        }
         MainFrame.getInstance().getGraffTree().addChild(selected);
     }
 }

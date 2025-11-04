@@ -1,5 +1,7 @@
 package raf.graffito.dsw.controller;
 
+import raf.graffito.dsw.core.ApplicationFramework;
+import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 import raf.graffito.dsw.gui.swing.MainFrame;
 
@@ -20,11 +22,11 @@ public class RenameNodeAction extends AbstractGraffAction{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        var graffTree = MainFrame.getInstance().getGraffTree();
-        var selected = (GraffTreeItem) graffTree.getSelectedNode();
+        GraffTree graffTree = MainFrame.getInstance().getGraffTree();
+        GraffTreeItem selected = graffTree.getSelectedNode();
 
         if (selected == null) {
-            JOptionPane.showMessageDialog(null, "Nijedan čvor nije selektovan!");
+            ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste promenili ime!");
             return;
         }
 

@@ -1,6 +1,5 @@
 package raf.graffito.dsw.gui.swing;
 
-import lombok.Getter;
 import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.Message;
 import raf.graffito.dsw.core.Subscriber;
@@ -9,7 +8,6 @@ import raf.graffito.dsw.core.tree.GraffTreeImplementation;
 
 import javax.swing.*;
 import java.awt.*;
-@Getter
 public class MainFrame extends JFrame implements Subscriber {
 
     // Buduća polja za sve komponente view-a na glavnom prozoru
@@ -59,5 +57,17 @@ public class MainFrame extends JFrame implements Subscriber {
     @Override
     public void onMessage(Message message) {
 
+    }
+
+    public static MainFrame getMainFrame() {
+        return mainFrame;
+    }
+
+    public GraffTree getGraffTree() {
+        return graffTree;
+    }
+
+    public JTree getGraffTreeView() {
+        return graffTreeView;
     }
 }
