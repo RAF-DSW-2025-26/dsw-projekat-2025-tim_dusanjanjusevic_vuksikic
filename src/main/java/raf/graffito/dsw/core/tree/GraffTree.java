@@ -10,10 +10,9 @@ import javax.swing.tree.*;
 
 public interface GraffTree {
     GraffTreeView generateTree(Workspace workspace);
-    GraffNode createChild(GraffNode parent);
     void addChild(GraffTreeItem parent);
-    void removeNode(GraffNode node);
-    void renameNode(DefaultMutableTreeNode node, String newName);
+    void removeNode(GraffTreeItem node);
+    void renameNode(DefaultMutableTreeNode node);
     GraffTreeItem getSelectedNode();
 
     Object getTreeView();

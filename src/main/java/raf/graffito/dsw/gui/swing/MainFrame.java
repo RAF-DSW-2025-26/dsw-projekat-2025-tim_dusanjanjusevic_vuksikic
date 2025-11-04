@@ -45,7 +45,7 @@ public class MainFrame extends JFrame implements Subscriber {
         add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
 
         JPanel desktop = new JPanel();
-        graffTreeView = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepository().getWorkspace());
+        graffTreeView = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepositoryImplementation().getWorkspace());
         JScrollPane scroll=new JScrollPane(graffTreeView);
         scroll.setMinimumSize(new Dimension(200,150));
         JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
