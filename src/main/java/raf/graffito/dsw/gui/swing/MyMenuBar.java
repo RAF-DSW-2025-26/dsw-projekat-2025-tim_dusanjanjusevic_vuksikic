@@ -14,6 +14,10 @@ public class MyMenuBar extends JMenuBar {
         fileMenu.setMnemonic(KeyEvent.VK_F);
         ActionManager actionManager = new ActionManager();
         fileMenu.add(actionManager.getExitAction());
+        fileMenu.add(actionManager.getAboutUsAction());
+        fileMenu.add(actionManager.getNewNodeAction());
+        fileMenu.add(actionManager.getRenameNodeAction());
+        fileMenu.add(actionManager.getDeleteNodeAction());
         add(fileMenu);
     }
 }

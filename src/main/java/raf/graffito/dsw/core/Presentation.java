@@ -23,11 +23,10 @@ public class Presentation extends GraffNodeComposite{
     @Override
     public void addNode(GraffNode node){
         if(node instanceof Slide){
-            super.addNode(node);
+            super.getChildren().add(node);
         }
         else {
-            ApplicationFramework.getInstance().getMessageGenerator().
-                    warning("Prezentacija može da sadrži samo slajdove.");
+            ApplicationFramework.getInstance().getMessageGenerator().error("Prezentacije mogu da imaju samo slajdove!");
         }
     }
 

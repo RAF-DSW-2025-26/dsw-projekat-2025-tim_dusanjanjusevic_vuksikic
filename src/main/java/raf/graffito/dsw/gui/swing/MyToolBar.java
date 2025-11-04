@@ -13,5 +13,8 @@ public class MyToolBar extends JToolBar {
         ActionManager actionManager = new ActionManager();
         add(actionManager.getExitAction());
         add(actionManager.getAboutUsAction());
+        add(actionManager.getNewNodeAction());
+        add(actionManager.getRenameNodeAction());
+        add(actionManager.getDeleteNodeAction());
     }
 }

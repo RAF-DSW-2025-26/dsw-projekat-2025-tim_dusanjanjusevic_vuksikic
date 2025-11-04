@@ -3,7 +3,7 @@ package raf.graffito.dsw.core;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GraffNodeComposite extends GraffNode{
+public abstract class GraffNodeComposite extends GraffNode{
 
     private List<GraffNode> children;
 
@@ -12,9 +12,7 @@ public class GraffNodeComposite extends GraffNode{
         this.children = new ArrayList<>();
     }
 
-    public void addNode(GraffNode node){
-        children.add(node);
-    }
+    public abstract void addNode(GraffNode node);
 
     public void removeNode(GraffNode node){
         children.remove(node);

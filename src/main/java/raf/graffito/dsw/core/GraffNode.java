@@ -6,10 +6,13 @@ public abstract class GraffNode {
         this.name = name;
     }
 
+    public abstract GraffNode findByName(String name);
+
     public String getName() {
         return name;
     }
 
-
-    public abstract GraffNode findByName(String name);
+    public void setName(String name) {
+        this.name = name;
+    }
 }
