@@ -16,6 +16,7 @@ public class MainFrame extends JFrame implements Subscriber {
 
     private static MainFrame mainFrame;
     private GraffTree graffTree;
+    private JTree graffTreeView;
 
     private MainFrame() {
         initialize();
@@ -46,8 +47,8 @@ public class MainFrame extends JFrame implements Subscriber {
         add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
 
         JPanel desktop = new JPanel();
-        JTree workspace = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepository().getWorkspace());
-        JScrollPane scroll=new JScrollPane(workspace);
+        graffTreeView = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepository().getWorkspace());
+        JScrollPane scroll=new JScrollPane(graffTreeView);
         scroll.setMinimumSize(new Dimension(200,150));
         JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
         getContentPane().add(split,BorderLayout.CENTER);

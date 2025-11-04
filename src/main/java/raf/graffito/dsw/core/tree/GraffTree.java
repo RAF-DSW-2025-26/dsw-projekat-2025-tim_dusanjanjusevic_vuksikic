@@ -15,4 +15,6 @@ public interface GraffTree {
     void removeNode(GraffNode node);
     void renameNode(DefaultMutableTreeNode node, String newName);
     GraffTreeItem getSelectedNode();
+
+    Object getTreeView();
 }

@@ -1,5 +1,6 @@
 package raf.graffito.dsw.core.tree;
 
+import lombok.Getter;
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.view.*;
 import raf.graffito.dsw.core.tree.model.*;
@@ -10,7 +11,7 @@ import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import java.util.Random;
-
+@Getter
 public class GraffTreeImplementation implements GraffTree{
 
     private GraffTreeView treeView;
