@@ -14,4 +14,6 @@ public class PresentationView extends JPanel{
         JLabel label = new JLabel("Prezentacija: " + presentation.getName(), SwingConstants.CENTER);
         add(label, BorderLayout.CENTER);
     }
+
+    //test
 }

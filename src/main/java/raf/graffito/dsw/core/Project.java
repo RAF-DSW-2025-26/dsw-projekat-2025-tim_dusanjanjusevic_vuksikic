@@ -57,4 +57,6 @@ public class Project extends GraffNodeComposite{
     public void removePresentation(Presentation p){
         presentations.remove(p);
     }
+
+    //test
 }

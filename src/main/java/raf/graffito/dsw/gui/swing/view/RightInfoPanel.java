@@ -29,4 +29,6 @@ public class RightInfoPanel extends JLabel {
         presentationLabel.setText("Presentation: " + presentation.getName());
         authorLabel.setText("Author: " + project.getAuthor());
     }
+
+    //test
 }
