@@ -1,14 +1,9 @@
 package raf.graffito.dsw.core.tree.model;
 
-import lombok.Getter;
-import lombok.Setter;
 import raf.graffito.dsw.core.GraffNode;
 import raf.graffito.dsw.core.GraffNodeComposite;
 
 import javax.swing.tree.DefaultMutableTreeNode;
-
-@Getter
-@Setter
 
 public class GraffTreeItem extends DefaultMutableTreeNode {
 
@@ -25,5 +20,9 @@ public class GraffTreeItem extends DefaultMutableTreeNode {
 
     public void setName(String name) {
         this.graffNode.setName(name);
+    }
+
+    public GraffNode getGraffNode() {
+        return graffNode;
     }
 }

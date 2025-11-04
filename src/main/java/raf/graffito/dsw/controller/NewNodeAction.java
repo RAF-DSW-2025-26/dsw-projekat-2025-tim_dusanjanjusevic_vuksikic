@@ -24,6 +24,7 @@ public class NewNodeAction extends AbstractGraffAction {
         GraffTreeItem selected = (GraffTreeItem) MainFrame.getInstance().getGraffTree().getSelectedNode();
         if(selected == null){
             ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste dodali novi!");
+            return;
         }
         MainFrame.getInstance().getGraffTree().addChild(selected);
     }

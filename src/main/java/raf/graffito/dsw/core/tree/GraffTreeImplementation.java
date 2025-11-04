@@ -1,6 +1,6 @@
 package raf.graffito.dsw.core.tree;
 
-import lombok.Getter;
+
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.view.*;
 import raf.graffito.dsw.core.tree.model.*;
@@ -11,7 +11,7 @@ import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import java.util.Random;
-@Getter
+
 public class GraffTreeImplementation implements GraffTree{
 
     private GraffTreeView treeView;
@@ -22,6 +22,9 @@ public class GraffTreeImplementation implements GraffTree{
         GraffTreeItem root = new GraffTreeItem(workspace); // Kreiramo root cvor stabla
         treeModel = new DefaultTreeModel(root); // Kreiramo model stabla sa root cvorom
         treeView = new GraffTreeView(treeModel); // Kreiramo view stabla sa modelom
+        treeView.setDragEnabled(true);
+        treeView.setDropMode(DropMode.ON_OR_INSERT);
+        treeView.setTransferHandler(new TreeTransferHandler());
         return treeView;
     }
 
@@ -83,5 +86,14 @@ public class GraffTreeImplementation implements GraffTree{
     @Override
     public GraffTreeItem getSelectedNode() {
         return (GraffTreeItem) treeView.getLastSelectedPathComponent();
+    }
+
+    @Override
+    public GraffTreeView getTreeView() {
+        return treeView;
+    }
+
+    public DefaultTreeModel getTreeModel() {
+        return treeModel;
     }
 }
