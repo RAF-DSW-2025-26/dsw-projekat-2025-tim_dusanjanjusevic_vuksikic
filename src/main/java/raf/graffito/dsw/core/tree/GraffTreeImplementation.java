@@ -10,6 +10,7 @@ import raf.graffito.dsw.gui.swing.DialogFrame;
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import java.awt.event.MouseAdapter;
 import java.util.Random;
 
 public class GraffTreeImplementation implements GraffTree{
@@ -25,8 +26,25 @@ public class GraffTreeImplementation implements GraffTree{
         treeView.setDragEnabled(true);
         treeView.setDropMode(DropMode.ON_OR_INSERT);
         treeView.setTransferHandler(new TreeTransferHandler());
+        treeView.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) { // dupli klik
+                    var path = treeView.getSelectionPath();
+                    if (path == null) return;
+
+                    Object selected = ((javax.swing.tree.DefaultMutableTreeNode) path.getLastPathComponent()).getUserObject();
+
+                    if (selected instanceof Project) {
+                        handleProjectDoubleClick((Project) selected);
+                    }
+                }
+            }
+        });
         return treeView;
     }
+
+
 
     @Override
     public GraffNode createChild(GraffNode parent) {
@@ -96,4 +114,24 @@ public class GraffTreeImplementation implements GraffTree{
     public DefaultTreeModel getTreeModel() {
         return treeModel;
     }
+
+    private void handleProjectDoubleClick(Project project) {
+        java.awt.Color chosenColor = javax.swing.JColorChooser.showDialog(null, "Izaberi boju projekta", java.awt.Color.WHITE);
+        if (chosenColor == null) return;
+
+        if (!raf.graffito.dsw.core.ColorRegistry.isAvailable(chosenColor)) {
+            ApplicationFramework.getInstance()
+                    .getMessageGenerator()
+                    .error("Boja već zauzeta!");
+
+            return;
+        }
+
+        raf.graffito.dsw.core.ColorRegistry.reserve(chosenColor);
+
+        raf.graffito.dsw.gui.swing.MainFrame.getInstance().openProjectView(project, chosenColor);
+        System.out.println("Double click detected on project: " + project.getName());
+
+    }
 }
+
