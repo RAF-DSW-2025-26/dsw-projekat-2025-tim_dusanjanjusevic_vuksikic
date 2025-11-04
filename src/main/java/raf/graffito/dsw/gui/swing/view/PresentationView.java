@@ -15,5 +15,5 @@ public class PresentationView extends JPanel{
         add(label, BorderLayout.CENTER);
     }
 
-    //test
+    //testdq
 }
