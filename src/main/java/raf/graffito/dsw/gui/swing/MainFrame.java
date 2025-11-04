@@ -2,6 +2,7 @@ package raf.graffito.dsw.gui.swing;
 
 import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.Message;
+import raf.graffito.dsw.core.MessageType;
 import raf.graffito.dsw.core.Subscriber;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
@@ -56,7 +57,16 @@ public class MainFrame extends JFrame implements Subscriber {
 
     @Override
     public void onMessage(Message message) {
+        if(message == null || message.getType() == null){
+            return;
+        }
 
+        if(message.getType() == MessageType.ERROR){
+            JOptionPane.showMessageDialog(this, message.getContent(), "Greska", JOptionPane.ERROR_MESSAGE);
+        }
+        else if(message.getType() == MessageType.INFO){
+            JOptionPane.showMessageDialog(this, message.getContent(), "Obavestenje", JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 
     public static MainFrame getMainFrame() {
