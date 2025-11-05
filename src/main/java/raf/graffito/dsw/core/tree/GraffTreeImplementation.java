@@ -50,25 +50,8 @@ public class GraffTreeImplementation implements GraffTree{
         return treeView;
     }
 
-
-
-    @Override
-    public GraffNode createChild(GraffNode parent) {
-        Random random = new Random();
-        if(parent instanceof Workspace){
-            return new Project("Projekat " + random.nextInt() % 1001, "Projekat " + random.nextInt() % 1001, "Autor: " + random.nextInt() % 1001);
-        }
-        if (parent instanceof Project) {
-            DialogFrame dialog = new DialogFrame(null);
-            dialog.setVisible(true);
-
-            String selected = dialog.getSelectedType();
-
-
     @Override
     public void addChild(GraffTreeItem parent) {
-
-
         if (!(parent.getGraffNode() instanceof GraffNodeComposite)) {
             ApplicationFramework.getInstance().getMessageGenerator().info("Ne mozete dodati slide na slide!");
             return;
@@ -112,10 +95,6 @@ public class GraffTreeImplementation implements GraffTree{
     @Override
     public GraffTreeView getTreeView() {
         return treeView;
-    }
-
-    public DefaultTreeModel getTreeModel() {
-        return treeModel;
     }
 
     private void handleProjectDoubleClick(Project project) {
