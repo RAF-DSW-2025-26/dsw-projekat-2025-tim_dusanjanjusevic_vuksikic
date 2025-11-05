@@ -12,6 +12,7 @@ import raf.graffito.dsw.gui.swing.MainFrame;
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import java.awt.event.MouseAdapter;
 import javax.swing.tree.MutableTreeNode;
 import javax.swing.tree.TreePath;
 import java.util.Random;
@@ -31,9 +32,37 @@ public class GraffTreeImplementation implements GraffTree{
         treeView.setDragEnabled(true);
         treeView.setDropMode(DropMode.ON_OR_INSERT);
         treeView.setTransferHandler(new TreeTransferHandler());
+        treeView.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) { // dupli klik
+                    var path = treeView.getSelectionPath();
+                    if (path == null) return;
+
+                    Object selected = ((javax.swing.tree.DefaultMutableTreeNode) path.getLastPathComponent()).getUserObject();
+
+                    if (selected instanceof Project) {
+                        handleProjectDoubleClick((Project) selected);
+                    }
+                }
+            }
+        });
         return treeView;
     }
 
+
+
+    @Override
+    public GraffNode createChild(GraffNode parent) {
+        Random random = new Random();
+        if(parent instanceof Workspace){
+            return new Project("Projekat " + random.nextInt() % 1001, "Projekat " + random.nextInt() % 1001, "Autor: " + random.nextInt() % 1001);
+        }
+        if (parent instanceof Project) {
+            DialogFrame dialog = new DialogFrame(null);
+            dialog.setVisible(true);
+
+            String selected = dialog.getSelectedType();
 
 
     @Override
@@ -79,4 +108,33 @@ public class GraffTreeImplementation implements GraffTree{
     public GraffTreeItem getSelectedNode() {
         return (GraffTreeItem) treeView.getLastSelectedPathComponent();
     }
+
+    @Override
+    public GraffTreeView getTreeView() {
+        return treeView;
+    }
+
+    public DefaultTreeModel getTreeModel() {
+        return treeModel;
+    }
+
+    private void handleProjectDoubleClick(Project project) {
+        java.awt.Color chosenColor = javax.swing.JColorChooser.showDialog(null, "Izaberi boju projekta", java.awt.Color.WHITE);
+        if (chosenColor == null) return;
+
+        if (!raf.graffito.dsw.core.ColorRegistry.isAvailable(chosenColor)) {
+            ApplicationFramework.getInstance()
+                    .getMessageGenerator()
+                    .error("Boja već zauzeta!");
+
+            return;
+        }
+
+        raf.graffito.dsw.core.ColorRegistry.reserve(chosenColor);
+
+        raf.graffito.dsw.gui.swing.MainFrame.getInstance().openProjectView(project, chosenColor);
+        System.out.println("Double click detected on project: " + project.getName());
+
+    }
 }
+

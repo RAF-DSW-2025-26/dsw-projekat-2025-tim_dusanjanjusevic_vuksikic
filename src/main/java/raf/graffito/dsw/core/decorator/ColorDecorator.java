@@ -19,4 +19,6 @@ public class ColorDecorator extends NodeDecorartor{
     public void setColor(Color color) {
         this.color = color;
     }
+
+    //testdadad
 }

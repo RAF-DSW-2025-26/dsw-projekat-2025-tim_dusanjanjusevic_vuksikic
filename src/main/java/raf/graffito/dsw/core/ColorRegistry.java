@@ -18,4 +18,6 @@ public class ColorRegistry {
     public static void release(Color c){
         usedColors.remove(c);
     }
+
+    //testadda
 }

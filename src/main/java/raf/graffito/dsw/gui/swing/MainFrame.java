@@ -1,10 +1,9 @@
 package raf.graffito.dsw.gui.swing;
 
-import raf.graffito.dsw.core.ApplicationFramework;
-import raf.graffito.dsw.core.Message;
-import raf.graffito.dsw.core.Subscriber;
+import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
+import raf.graffito.dsw.gui.swing.view.ProjectView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -56,7 +55,25 @@ public class MainFrame extends JFrame implements Subscriber {
 
     @Override
     public void onMessage(Message message) {
+        if (message == null || message.getType() == null) {
+            return;
+        }
 
+        if (message.getType() == MessageType.ERROR) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    message.getContent(),
+                    "Greška",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        } else if (message.getType() == MessageType.INFO) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    message.getContent(),
+                    "Obaveštenje",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }
 
     public static MainFrame getMainFrame() {
@@ -70,4 +87,14 @@ public class MainFrame extends JFrame implements Subscriber {
     public JTree getGraffTreeView() {
         return graffTreeView;
     }
+
+    public void openProjectView(Project project, Color color) {
+        ProjectView projectView = new ProjectView(project, color);
+        getContentPane().removeAll();
+        add(projectView, BorderLayout.CENTER);
+        revalidate();
+        repaint();
+    }
+
+    //dad
 }

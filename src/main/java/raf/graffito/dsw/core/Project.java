@@ -1,5 +1,8 @@
 package raf.graffito.dsw.core;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.Getter;
 
 @Getter
@@ -7,11 +10,13 @@ public class Project extends GraffNodeComposite{
     private String title;
     private String author;
     private int number;
+    private List<Presentation> presentations;
 
     public Project(String name, String title, String author) {
         super(name);
         this.title = title;
         this.author = author;
+        this.presentations = new ArrayList<>();
         this.number = this.getChildren().size();
     }
 
@@ -36,4 +41,18 @@ public class Project extends GraffNodeComposite{
     public void removeNode(GraffNode node) {
         super.getChildren().remove(node);
     }
+
+    public List<Presentation> getPresentations() {
+        return presentations;
+    }
+
+    public void addPresentation(Presentation p){
+        presentations.add(p);
+    }
+
+    public void removePresentation(Presentation p){
+        presentations.remove(p);
+    }
+
+    //testdaddad
 }
