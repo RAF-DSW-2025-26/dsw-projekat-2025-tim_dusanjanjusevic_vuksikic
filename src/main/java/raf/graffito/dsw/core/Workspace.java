@@ -1,7 +1,7 @@
 package raf.graffito.dsw.core;
 
 import java.util.Random;
-
+//
 public class Workspace extends GraffNodeComposite implements GraffNodeFactory {
     public Workspace(String name) {
         super(name);

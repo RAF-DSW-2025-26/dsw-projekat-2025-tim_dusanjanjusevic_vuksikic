@@ -14,7 +14,7 @@ public class MainFrame extends JFrame implements Subscriber {
     private static MainFrame mainFrame;
     private GraffTree graffTree;
     private JTree graffTreeView;
-
+//
     private MainFrame() {
         initialize();
         ApplicationFramework.getInstance().getMessageGenerator().subscribe(this); // MainFrame se pretplacuje na MessageGenerator da bi primao sistemske poruke

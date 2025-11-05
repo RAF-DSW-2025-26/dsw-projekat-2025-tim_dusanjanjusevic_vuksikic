@@ -2,7 +2,7 @@ package raf.graffito.dsw.core;
 
 import java.util.ArrayList;
 import java.util.List;
-
+//
 public abstract class GraffNodeComposite extends GraffNode{
 
     private List<GraffNode> children;

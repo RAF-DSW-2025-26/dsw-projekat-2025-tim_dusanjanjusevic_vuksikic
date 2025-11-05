@@ -2,7 +2,7 @@ package raf.graffito.dsw.core;
 import lombok.Getter;
 import lombok.Setter;
 import raf.graffito.dsw.gui.swing.MainFrame;
-
+//
 @Getter
 @Setter
 public class ApplicationFramework {

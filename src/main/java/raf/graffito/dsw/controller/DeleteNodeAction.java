@@ -9,7 +9,7 @@ import javax.swing.*;
 import javax.swing.tree.DefaultTreeModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-
+//
 public class DeleteNodeAction extends AbstractGraffAction {
 
     public DeleteNodeAction() {

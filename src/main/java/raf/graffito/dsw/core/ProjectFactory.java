@@ -5,7 +5,7 @@ import lombok.Getter;
 import raf.graffito.dsw.gui.swing.DialogFrame;
 
 import java.util.Random;
-@Getter
+@Getter//
 public class ProjectFactory implements GraffNodeFactory{
 
     public ProjectFactory() {
