@@ -35,14 +35,25 @@ public class GraffTreeImplementation implements GraffTree{
         treeView.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                if (e.getClickCount() == 2) { // dupli klik
+                if (e.getClickCount() == 2) {
+                    System.out.println("✅ DOUBLE CLICK DETECTED!");// dupli klik
                     var path = treeView.getSelectionPath();
-                    if (path == null) return;
+                    if (path == null) {
+                        System.out.println("⚠️ path == null (nema selekcije)");
+                        return;
+                    }
 
-                    Object selected = ((javax.swing.tree.DefaultMutableTreeNode) path.getLastPathComponent()).getUserObject();
+                    GraffTreeItem item = (GraffTreeItem) path.getLastPathComponent();
+                    Object selected = item.getGraffNode();
+
+                    System.out.println("➡️ Selected node: " + selected);
 
                     if (selected instanceof Project) {
+                        System.out.println("✅ Node is Project → pozivam handleProjectDoubleClick");
                         handleProjectDoubleClick((Project) selected);
+                    }
+                    else{
+                        System.out.println("❌ Node NIJE Project, vec: " + selected.getClass());
                     }
                 }
             }
