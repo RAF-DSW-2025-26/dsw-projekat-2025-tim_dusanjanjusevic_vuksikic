@@ -1,7 +1,7 @@
 package raf.graffito.dsw.core;
 
 import lombok.Getter;
-
+//
 @Getter
 public class Project extends GraffNodeComposite{
     private String title;

@@ -7,7 +7,7 @@ import raf.graffito.dsw.core.tree.view.*;
 
 import javax.swing.*;
 import javax.swing.tree.*;
-
+//
 public interface GraffTree {
     GraffTreeView generateTree(Workspace workspace);
     void addChild(GraffTreeItem parent);
