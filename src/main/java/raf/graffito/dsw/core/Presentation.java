@@ -1,5 +1,7 @@
 package raf.graffito.dsw.core;
 public class Presentation extends GraffNodeComposite{
+
+
     public Presentation(String name) {
         super(name);
     }
@@ -11,5 +13,10 @@ public class Presentation extends GraffNodeComposite{
         } else {
             ApplicationFramework.getInstance().getMessageGenerator().error("Prezentacije mogu da imaju samo slajdove!");
         }
+    }
+
+    @Override
+    public void removeNode(GraffNode node) {
+        super.getChildren().remove(node);
     }
 }
