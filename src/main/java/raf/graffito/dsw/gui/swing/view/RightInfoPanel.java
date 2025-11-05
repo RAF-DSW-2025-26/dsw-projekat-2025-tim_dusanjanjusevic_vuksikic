@@ -30,5 +30,5 @@ public class RightInfoPanel extends JLabel {
         authorLabel.setText("Author: " + project.getAuthor());
     }
 
-    //testdad
+    //testdaddad
 }
