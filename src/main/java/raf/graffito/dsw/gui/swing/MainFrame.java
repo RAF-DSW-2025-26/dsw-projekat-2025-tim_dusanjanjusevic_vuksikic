@@ -14,6 +14,7 @@ public class MainFrame extends JFrame implements Subscriber {
     private static MainFrame mainFrame;
     private GraffTree graffTree;
     private JTree graffTreeView;
+    private JPanel desktop;
 //
     private MainFrame() {
         initialize();
@@ -43,14 +44,21 @@ public class MainFrame extends JFrame implements Subscriber {
         MyToolBar toolBar = new MyToolBar(); // Kreiranje toolbar-a
         add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
 
-        JPanel desktop = new JPanel();
-        graffTreeView = graffTree.generateTree(ApplicationFramework.getInstance().getGraffRepositoryImplementation().getWorkspace());
-        JScrollPane scroll=new JScrollPane(graffTreeView);
+        desktop = new JPanel(new BorderLayout());
+
+        graffTreeView = graffTree.generateTree(
+                ApplicationFramework.getInstance().getGraffRepositoryImplementation().getWorkspace()
+        );
+
+        JScrollPane scroll = new JScrollPane(graffTreeView);
         scroll.setMinimumSize(new Dimension(200,150));
-        JSplitPane split=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
-        getContentPane().add(split,BorderLayout.CENTER);
+
+        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
+        getContentPane().add(split, BorderLayout.CENTER);
+
         split.setDividerLocation(250);
         split.setOneTouchExpandable(true);
+
     }
 
     @Override
@@ -90,10 +98,11 @@ public class MainFrame extends JFrame implements Subscriber {
 
     public void openProjectView(Project project, Color color) {
         ProjectView projectView = new ProjectView(project, color);
-        getContentPane().removeAll();
-        add(projectView, BorderLayout.CENTER);
-        revalidate();
-        repaint();
+
+        desktop.removeAll();
+        desktop.add(projectView, BorderLayout.CENTER);
+        desktop.revalidate();
+        desktop.repaint();
     }
 
     //dad
