@@ -15,7 +15,9 @@ public class MainFrame extends JFrame implements Subscriber {
     private GraffTree graffTree;
     private JTree graffTreeView;
     private JPanel desktop;
-//
+    private JSplitPane splitPane;
+
+    //
     private MainFrame() {
         initialize();
         ApplicationFramework.getInstance().getMessageGenerator().subscribe(this); // MainFrame se pretplacuje na MessageGenerator da bi primao sistemske poruke
@@ -53,12 +55,19 @@ public class MainFrame extends JFrame implements Subscriber {
         JScrollPane scroll = new JScrollPane(graffTreeView);
         scroll.setMinimumSize(new Dimension(200,150));
 
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
-        getContentPane().add(split, BorderLayout.CENTER);
+        JPanel desktop = new JPanel();
+        desktop.setLayout(new BorderLayout());
 
-        split.setDividerLocation(250);
-        split.setOneTouchExpandable(true);
+        // 🔹 Glavni split (levo stablo + desni prikaz)
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
+        splitPane.setDividerLocation(250);
+        splitPane.setOneTouchExpandable(true);
 
+        // 🔹 Dodaj split pane u glavni prozor
+        getContentPane().add(splitPane, BorderLayout.CENTER);
+
+        // 🔹 Na kraju: vidljiv prozor
+        setVisible(true);
     }
 
     @Override
@@ -97,13 +106,22 @@ public class MainFrame extends JFrame implements Subscriber {
     }
 
     public void openProjectView(Project project, Color color) {
-        ProjectView projectView = new ProjectView(project, color);
+        JPanel desktop = (JPanel) splitPane.getRightComponent();
 
-        desktop.removeAll();
-        desktop.add(projectView, BorderLayout.CENTER);
-        desktop.revalidate();
-        desktop.repaint();
+        SwingUtilities.invokeLater(() -> {
+            desktop.removeAll();
+
+            ProjectView projectView = new ProjectView(project, color);
+            desktop.add(projectView, BorderLayout.CENTER);
+
+            desktop.revalidate();
+            desktop.repaint();
+
+            System.out.println("📂 Otvoren projekat: " + project.getName());
+        });
     }
+
+
 
     //dad
 }
