@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class ColorRegistry {
     private static Set<Color> usedColors = new HashSet<>();
-dad
+
     public static boolean isAvailable(Color c){
         return !usedColors.contains(c);
     }
