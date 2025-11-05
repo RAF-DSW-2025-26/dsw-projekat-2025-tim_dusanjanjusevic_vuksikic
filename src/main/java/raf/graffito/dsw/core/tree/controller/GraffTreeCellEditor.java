@@ -1,58 +1,73 @@
 package raf.graffito.dsw.core.tree.controller;
 
-import raf.graffito.dsw.controller.ActionManager;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 
 import javax.swing.*;
+import javax.swing.event.CellEditorListener;
+import javax.swing.event.ChangeEvent;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellEditor;
 import javax.swing.tree.DefaultTreeCellRenderer;
-import javax.swing.tree.TreeCellEditor;
+import javax.swing.tree.DefaultTreeModel;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
 
 public class GraffTreeCellEditor extends DefaultTreeCellEditor implements ActionListener {
 
-
     private Object clickedOn = null;
     private JTextField edit = null;
 
-    public GraffTreeCellEditor(JTree arg0, DefaultTreeCellRenderer arg1) {
-        super(arg0, arg1);
+    public GraffTreeCellEditor(JTree tree, DefaultTreeCellRenderer renderer) {
+        super(tree, renderer);
+        addCellEditorListener(new CellEditorListener() {
+            @Override
+            public void editingStopped(ChangeEvent e) {
+                if (clickedOn instanceof GraffTreeItem item) {
+                    String newName = edit.getText();
+                    item.setName(newName);
+                }
+            }
+
+            @Override
+            public void editingCanceled(ChangeEvent e) {
+                // nije potrebno ništa
+            }
+        });
     }
 
-    public Component getTreeCellEditorComponent(JTree arg0, Object arg1, boolean arg2, boolean arg3, boolean arg4, int arg5) {
-        clickedOn = arg1;
-        edit = new JTextField(arg1.toString());
+    @Override
+    public Component getTreeCellEditorComponent(JTree tree, Object value,
+                                                boolean isSelected, boolean expanded,
+                                                boolean leaf, int row) {
+        clickedOn = value;
+        String text = "";
+        if(value != null){
+            text = value.toString();
+        }
+        edit = new JTextField(text);
         edit.addActionListener(this);
         return edit;
     }
 
+    @Override
+    public boolean isCellEditable(EventObject event) {
+        if (event == null) return true;
 
-    public boolean isCellEditable(EventObject arg0) {
-        if(arg0 == null) return true;
-        if(arg0 instanceof ActionEvent){
-            return true;
+        if (event instanceof ActionEvent) return true;
+
+        if (event instanceof MouseEvent mouseEvent) {
+            // dozvoli edit tek na dupli/tripli klik
+            if (mouseEvent.getClickCount() == 3) return true;
         }
-        if (arg0 instanceof MouseEvent)
-            if (((MouseEvent) arg0).getClickCount() == 3) {
-                return true;
-            }
         return false;
     }
 
-
+    @Override
     public void actionPerformed(ActionEvent e) {
-
-        if (!(clickedOn instanceof GraffTreeItem))
+        if (!(clickedOn instanceof GraffTreeItem item))
             return;
 
-        GraffTreeItem clicked = (GraffTreeItem) clickedOn;
-        clicked.setName(e.getActionCommand());
-
+        item.setName(e.getActionCommand());
     }
-
-
 }
-

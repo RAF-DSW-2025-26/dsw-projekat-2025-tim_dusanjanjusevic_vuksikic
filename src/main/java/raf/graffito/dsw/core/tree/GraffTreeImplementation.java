@@ -51,8 +51,39 @@ public class GraffTreeImplementation implements GraffTree{
                 }
             }
         });
+        treeView.getCellEditor().addCellEditorListener(new javax.swing.event.CellEditorListener() {
+            @Override
+            public void editingStopped(javax.swing.event.ChangeEvent e) {
+                Object selected = treeView.getLastSelectedPathComponent();
+                if (selected instanceof GraffTreeItem item) {
+                    GraffNode node = item.getGraffNode();
+                    String newName = treeView.getCellEditor().getCellEditorValue().toString();
+                    node.setName(newName);
+                }
+            }
+
+            @Override
+            public void editingCanceled(javax.swing.event.ChangeEvent e) {
+                // Ako korisnik pritisne ESC, ne radimo ništa
+            }
+        });
+
+        if (treeView.getCellEditor().getTreeCellEditorComponent(treeView, null, false, false, false, 0) instanceof JTextField editorField) {
+            editorField.addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyPressed(java.awt.event.KeyEvent e) {
+                    if (e.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
+                        if (treeView.isEditing()) {
+                            treeView.getCellEditor().stopCellEditing();
+                        }
+                    }
+                }
+            });
+        }
+
         return treeView;
     }
+
 
     @Override
     public void addChild(GraffTreeItem parent) {
@@ -72,14 +103,41 @@ public class GraffTreeImplementation implements GraffTree{
         GraffNode child = factory.createChild((GraffNodeComposite) parent.getGraffNode());
         parent.add(new GraffTreeItem(child));
         ((GraffNodeComposite) parent.getGraffNode()).addNode(child);
+        if (parent.getGraffNode() instanceof Project project && child instanceof Presentation) {
+            project.notify(new Message("added_presentation", MessageType.INFO));
+        }
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
 
     @Override
     public void removeNode(GraffTreeItem node) {
-        treeModel.removeNodeFromParent(node);
+        if (node == null) return;
+
+        GraffNode child = node.getGraffNode();
+
+        // Pronađi roditelja u STABLU (ne u modelu domena)
+        javax.swing.tree.TreeNode treeParent = node.getParent();
+        if (treeParent instanceof GraffTreeItem parentItem) {
+            GraffNode parentDomain = parentItem.getGraffNode();
+
+            // 1) Ukloni iz domen modela (Composite)
+            if (parentDomain instanceof GraffNodeComposite composite) {
+                composite.removeNode(child);
+            }
+
+            // 2) Ukloni iz Swing stabla
+            treeModel.removeNodeFromParent(node);
+
+            // 3) Ako je uklonjena Presentation iz Project-a → obavesti ProjectView
+            if (parentDomain instanceof Project project && child instanceof Presentation) {
+                project.notify(new Message("removed_presentation", MessageType.INFO));
+            }
+
+            SwingUtilities.updateComponentTreeUI(treeView);
+        }
     }
+
 
     @Override
     public void renameNode(DefaultMutableTreeNode node) {
@@ -89,6 +147,7 @@ public class GraffTreeImplementation implements GraffTree{
         treeView.scrollPathToVisible(path);
         treeView.requestFocusInWindow();
         treeView.startEditingAtPath(path);
+
     }
 
     @Override
