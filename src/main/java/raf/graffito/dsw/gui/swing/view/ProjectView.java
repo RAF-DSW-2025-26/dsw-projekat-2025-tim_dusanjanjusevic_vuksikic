@@ -1,11 +1,13 @@
 package raf.graffito.dsw.gui.swing.view;
 
+import raf.graffito.dsw.core.GraffNode;
 import raf.graffito.dsw.core.Presentation;
 import raf.graffito.dsw.core.Project;
 
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
+import java.util.List;
 
 public class ProjectView extends JPanel {
     private Project project;
@@ -18,17 +20,36 @@ public class ProjectView extends JPanel {
         this.color = color;
         setLayout(new BorderLayout());
 
-        Presentation firstPresentation = project.getPresentations().get(0);
+        List<GraffNode> children = project.getChildren();
+
+        Presentation firstPresentation = null;
+        for(GraffNode node : children){
+            if(node instanceof Presentation){
+                firstPresentation = (Presentation) node;
+                break;
+            }
+        }
+
+        if(firstPresentation == null){
+            JLabel emptyLabel = new JLabel("Ovaj projekat nema nijednu prezentaciju", SwingConstants.CENTER);
+            add(emptyLabel, BorderLayout.CENTER);
+            return;
+        }
+
         infoPanel = new RightInfoPanel(project, firstPresentation);
         add(infoPanel, BorderLayout.NORTH);
 
         tabbedPane = new JTabbedPane();
-        for (Presentation p : project.getPresentations()) {
-            PresentationView view = new PresentationView(p);
-            tabbedPane.addTab(p.getName(), view);
+
+        for(GraffNode node : children){
+            if(node instanceof Presentation){
+                Presentation pres = (Presentation) node;
+                PresentationView presView = new PresentationView(pres);
+                tabbedPane.addTab(pres.getName(), presView);
+            }
         }
 
-        for(int i = 0; i < tabbedPane.getTabCount(); i++){
+        for (int i = 0; i < tabbedPane.getTabCount(); i++) {
             tabbedPane.setBackgroundAt(i, color);
         }
 
@@ -37,11 +58,14 @@ public class ProjectView extends JPanel {
         tabbedPane.addChangeListener(e -> {
             int index = tabbedPane.getSelectedIndex();
             if (index >= 0) {
-                Presentation selected = project.getPresentations().get(index);
-                infoPanel.updateInfo(project, selected);
+                GraffNode node = children.get(index);
+                if (node instanceof Presentation) {
+                    Presentation selected = (Presentation) node;
+                    infoPanel.updateInfo(project, selected);
+                }
             }
         });
     }
 
-    //testdadad
+    //testdadaddad
 }
