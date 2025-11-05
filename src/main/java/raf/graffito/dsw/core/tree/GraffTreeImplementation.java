@@ -26,20 +26,24 @@ public class GraffTreeImplementation implements GraffTree{
 
     @Override
     public GraffTreeView generateTree(Workspace workspace) {
-        GraffTreeItem root = new GraffTreeItem(workspace); // Kreiramo root cvor stabla
-        treeModel = new DefaultTreeModel(root); // Kreiramo model stabla sa root cvorom
-        treeView = new GraffTreeView(treeModel); // Kreiramo view stabla sa modelom
+        GraffTreeItem root = new GraffTreeItem(workspace);
+        treeModel = new DefaultTreeModel(root);
+        treeView = new GraffTreeView(treeModel);
         treeView.setDragEnabled(true);
         treeView.setDropMode(DropMode.ON_OR_INSERT);
         treeView.setTransferHandler(new TreeTransferHandler());
         treeView.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                if (e.getClickCount() == 2) { // dupli klik
+                if (e.getClickCount() == 2) {
+                    System.out.println("DOUBLE CLICK");
                     var path = treeView.getSelectionPath();
-                    if (path == null) return;
+                    if (path == null) {
+                        return;
+                    }
 
-                    Object selected = ((javax.swing.tree.DefaultMutableTreeNode) path.getLastPathComponent()).getUserObject();
+                    GraffTreeItem item = (GraffTreeItem) path.getLastPathComponent();
+                    Object selected = item.getGraffNode();
 
                     if (selected instanceof Project) {
                         handleProjectDoubleClick((Project) selected);
