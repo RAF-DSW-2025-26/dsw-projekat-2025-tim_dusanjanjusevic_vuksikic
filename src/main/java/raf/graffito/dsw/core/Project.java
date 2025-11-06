@@ -22,13 +22,16 @@ public class Project extends GraffNodeComposite implements Publisher{
 
     @Override
     public void addNode(GraffNode node) {
-        if(node instanceof Slide || node instanceof Presentation){
+        if (node instanceof Slide || node instanceof Presentation) {
             super.getChildren().add(node);
-            notify(new Message("added_presentation", MessageType.INFO));
             number++;
+
+            if (subscribers != null && !subscribers.isEmpty()) {
+                notify(new Message("added_presentation", MessageType.INFO));
+            }
         }
-        else ApplicationFramework.getInstance().getMessageGenerator().error("Projekti mogu da sadrze samo slajdove ili prezentacije");
     }
+
 
     public boolean isValid(){
         for(GraffNode child: this.getChildren()){
@@ -47,9 +50,11 @@ public class Project extends GraffNodeComposite implements Publisher{
     @Override
     public void notify(Message message) {
         for (Subscriber s : subscribers) {
+            System.out.println("    -> šaljem poruku subscriberu: " + s.hashCode());
             s.onMessage(message);
         }
     }
+
 
     @Override
     public void subscribe(Subscriber s) {

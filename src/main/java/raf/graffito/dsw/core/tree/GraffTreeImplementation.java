@@ -8,6 +8,7 @@ import raf.graffito.dsw.core.tree.view.*;
 import raf.graffito.dsw.core.tree.model.*;
 import raf.graffito.dsw.core.tree.controller.*;
 import raf.graffito.dsw.gui.swing.MainFrame;
+import raf.graffito.dsw.gui.swing.view.ProjectView;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
@@ -64,7 +65,6 @@ public class GraffTreeImplementation implements GraffTree{
 
             @Override
             public void editingCanceled(javax.swing.event.ChangeEvent e) {
-                // Ako korisnik pritisne ESC, ne radimo ništa
             }
         });
 
@@ -91,21 +91,20 @@ public class GraffTreeImplementation implements GraffTree{
             ApplicationFramework.getInstance().getMessageGenerator().info("Ne mozete dodati slide na slide!");
             return;
         }
+
         GraffNodeFactory factory = null;
-        if(parent.getGraffNode() instanceof Presentation){
+
+        if (parent.getGraffNode() instanceof Presentation) {
             factory = ApplicationFramework.getInstance().getGraffRepositoryImplementation().getPresentationFactory();
-        }
-        else if(parent.getGraffNode() instanceof Project){
+        } else if (parent.getGraffNode() instanceof Project) {
             factory = ApplicationFramework.getInstance().getGraffRepositoryImplementation().getProjectFactory();
-        }
-        else if(parent.getGraffNode() instanceof  Workspace)
+        } else if (parent.getGraffNode() instanceof Workspace) {
             factory = ApplicationFramework.getInstance().getGraffRepositoryImplementation().getWorkspace();
+        }
+
         GraffNode child = factory.createChild((GraffNodeComposite) parent.getGraffNode());
         parent.add(new GraffTreeItem(child));
-        ((GraffNodeComposite) parent.getGraffNode()).addNode(child);
-        if (parent.getGraffNode() instanceof Project project && child instanceof Presentation) {
-            project.notify(new Message("added_presentation", MessageType.INFO));
-        }
+        //((GraffNodeComposite) parent.getGraffNode()).addNode(child);dd
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
     }
@@ -116,20 +115,13 @@ public class GraffTreeImplementation implements GraffTree{
 
         GraffNode child = node.getGraffNode();
 
-        // Pronađi roditelja u STABLU (ne u modelu domena)
         javax.swing.tree.TreeNode treeParent = node.getParent();
         if (treeParent instanceof GraffTreeItem parentItem) {
             GraffNode parentDomain = parentItem.getGraffNode();
-
-            // 1) Ukloni iz domen modela (Composite)
             if (parentDomain instanceof GraffNodeComposite composite) {
                 composite.removeNode(child);
             }
-
-            // 2) Ukloni iz Swing stabla
             treeModel.removeNodeFromParent(node);
-
-            // 3) Ako je uklonjena Presentation iz Project-a → obavesti ProjectView
             if (parentDomain instanceof Project project && child instanceof Presentation) {
                 project.notify(new Message("removed_presentation", MessageType.INFO));
             }
@@ -175,8 +167,6 @@ public class GraffTreeImplementation implements GraffTree{
         raf.graffito.dsw.core.ColorRegistry.reserve(chosenColor);
 
         raf.graffito.dsw.gui.swing.MainFrame.getInstance().openProjectView(project, chosenColor);
-        System.out.println("Double click detected on project: " + project.getName());
-
     }
 }
 
