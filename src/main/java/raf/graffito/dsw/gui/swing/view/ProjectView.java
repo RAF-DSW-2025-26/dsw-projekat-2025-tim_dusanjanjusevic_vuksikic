@@ -4,87 +4,92 @@ import lombok.Getter;
 import raf.graffito.dsw.core.*;
 
 import javax.swing.*;
-import javax.swing.border.Border;
 import java.awt.*;
 import java.util.List;
 
 public class ProjectView extends JPanel implements Subscriber {
     @Getter
-    private Project project;
-    private JTabbedPane tabbedPane;
-    private Color color;
+    private final Project project;
+    private final JTabbedPane tabbedPane;
+    private final Color color;
     private RightInfoPanel infoPanel;
 
     public ProjectView(Project project, Color color){
         this.project = project;
-        project.subscribe(this);
         this.color = color;
+
+        project.subscribe(this);
+
         setLayout(new BorderLayout());
 
-        List<GraffNode> children = project.getChildren();
+        tabbedPane = new JTabbedPane();
+        add(tabbedPane, BorderLayout.CENTER);
 
-        Presentation firstPresentation = null;
-        for(GraffNode node : children){
-            if(node instanceof Presentation){
-                firstPresentation = (Presentation) node;
-                break;
-            }
-        }
-
-        if(firstPresentation == null){
-            JLabel emptyLabel = new JLabel("Ovaj projekat nema nijednu prezentaciju", SwingConstants.CENTER);
-            add(emptyLabel, BorderLayout.CENTER);
-            return;
-        }
+        Presentation firstPresentation = findFirstPresentation(project.getChildren());
 
         infoPanel = new RightInfoPanel(project, firstPresentation);
         add(infoPanel, BorderLayout.NORTH);
 
-        tabbedPane = new JTabbedPane();
-
-        for(GraffNode node : children){
-            if(node instanceof Presentation){
-                Presentation pres = (Presentation) node;
-                PresentationView presView = new PresentationView(pres, this);
-                tabbedPane.addTab(pres.getName(), presView);
-            }
-        }
-
-        for (int i = 0; i < tabbedPane.getTabCount(); i++) {
-            tabbedPane.setBackgroundAt(i, color);
-        }
-
-        add(tabbedPane, BorderLayout.CENTER);
+        rebuildTabs();
 
         tabbedPane.addChangeListener(e -> {
             int index = tabbedPane.getSelectedIndex();
-            if (index >= 0) {
-                GraffNode node = children.get(index);
-                if (node instanceof Presentation) {
-                    Presentation selected = (Presentation) node;
-                    infoPanel.updateInfo(project, selected);
-                }
-            }
+            Presentation selected = getPresentationAt(project.getChildren(), index);
+            infoPanel.updateInfo(project, selected);
         });
     }
 
-    public JTabbedPane getTabbedPane() {
-        return tabbedPane;
+    private Presentation findFirstPresentation(List<GraffNode> children) {
+        for (GraffNode node : children) {
+            if (node instanceof Presentation) return (Presentation) node;
+        }
+        return null;
     }
 
-    private void refreshTabs() {
-        tabbedPane.removeAll();  // obriši stare tabove
+    private Presentation getPresentationAt(List<GraffNode> children, int presIndexAmongPresentations) {
+        if (presIndexAmongPresentations < 0) return null;
 
-        for (GraffNode node : project.getChildren()) {
+        int idx = -1;
+        for (GraffNode node : children) {
             if (node instanceof Presentation) {
-                Presentation pres = (Presentation) node;
+                idx++;
+                if (idx == presIndexAmongPresentations) return (Presentation) node;
+            }
+        }
+        return null;
+    }
+
+    private void rebuildTabs() {
+        tabbedPane.removeAll();
+        for (GraffNode node : project.getChildren()) {
+            if (node instanceof Presentation pres) {
                 PresentationView presView = new PresentationView(pres, this);
                 tabbedPane.addTab(pres.getName(), presView);
             }
         }
 
+        tabbedPane.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI());
+
         for (int i = 0; i < tabbedPane.getTabCount(); i++) {
             tabbedPane.setBackgroundAt(i, color);
+            tabbedPane.setOpaque(false);
+        }
+
+        int selected = tabbedPane.getSelectedIndex();
+        if (selected >= 0) {
+            tabbedPane.setBackgroundAt(selected, color);
+        }
+
+        SwingUtilities.invokeLater(() -> {
+            tabbedPane.updateUI();
+            tabbedPane.repaint();
+        });
+
+        if (tabbedPane.getTabCount() > 0) {
+            tabbedPane.setSelectedIndex(0);
+            infoPanel.updateInfo(project, getPresentationAt(project.getChildren(), 0));
+        } else {
+            infoPanel.updateInfo(project, null);
         }
 
         revalidate();
@@ -97,13 +102,13 @@ public class ProjectView extends JPanel implements Subscriber {
         if (message == null || message.getContent() == null) return;
 
         String content = message.getContent();
-
-        if (content.equals("added_presentation") || content.equals("removed_presentation")) {
-            refreshTabs();
+        if (content.equals("added_presentation") || content.equals("removed_presentation")
+                || content.equals("renamed_presentation")) {
+            SwingUtilities.invokeLater(this::rebuildTabs);
         }
     }
 
-
-
-    //testdadaddad
+    public JTabbedPane getTabbedPane() {
+        return tabbedPane;
+    }
 }

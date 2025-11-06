@@ -16,6 +16,7 @@ public class MainFrame extends JFrame implements Subscriber {
     private JTree graffTreeView;
     private JPanel desktop;
     private JSplitPane splitPane;
+    private ProjectView currentProjectView;
 
     //
     private MainFrame() {
@@ -58,15 +59,12 @@ public class MainFrame extends JFrame implements Subscriber {
         JPanel desktop = new JPanel();
         desktop.setLayout(new BorderLayout());
 
-        // 🔹 Glavni split (levo stablo + desni prikaz)
         splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desktop);
         splitPane.setDividerLocation(250);
         splitPane.setOneTouchExpandable(true);
 
-        // 🔹 Dodaj split pane u glavni prozor
         getContentPane().add(splitPane, BorderLayout.CENTER);
 
-        // 🔹 Na kraju: vidljiv prozor
         setVisible(true);
     }
 
@@ -108,20 +106,28 @@ public class MainFrame extends JFrame implements Subscriber {
     public void openProjectView(Project project, Color color) {
         JPanel desktop = (JPanel) splitPane.getRightComponent();
 
+        if (currentProjectView != null && currentProjectView.getProject() == project) {
+            return;
+        }
+
         SwingUtilities.invokeLater(() -> {
             desktop.removeAll();
 
+            if (currentProjectView != null) {
+                currentProjectView.getProject().unsubscribe(currentProjectView);
+            }
+
             ProjectView projectView = new ProjectView(project, color);
             desktop.add(projectView, BorderLayout.CENTER);
+            currentProjectView = projectView;
 
             desktop.revalidate();
             desktop.repaint();
-
-            System.out.println("📂 Otvoren projekat: " + project.getName());
         });
     }
 
+    public ProjectView getCurrentProjectView() {
+        return currentProjectView;
+    }
 
-
-    //dad
 }
