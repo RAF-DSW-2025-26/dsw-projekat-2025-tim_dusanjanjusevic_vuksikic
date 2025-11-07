@@ -2,6 +2,7 @@ package raf.graffito.dsw.gui.swing.view;
 
 import lombok.Getter;
 import raf.graffito.dsw.core.*;
+import raf.graffito.dsw.core.decorator.ColorDecorator;
 
 import javax.swing.*;
 import java.awt.*;
@@ -63,8 +64,11 @@ public class ProjectView extends JPanel implements Subscriber {
         tabbedPane.removeAll();
         for (GraffNode node : project.getChildren()) {
             if (node instanceof Presentation pres) {
+                ColorDecorator decorator = new ColorDecorator(pres.getName(), pres, color);
                 PresentationView presView = new PresentationView(pres, this);
                 tabbedPane.addTab(pres.getName(), presView);
+                int index = tabbedPane.getTabCount() - 1;
+                tabbedPane.setBackgroundAt(index, decorator.getColor());
             }
         }
 
@@ -72,6 +76,7 @@ public class ProjectView extends JPanel implements Subscriber {
 
         for (int i = 0; i < tabbedPane.getTabCount(); i++) {
             tabbedPane.setBackgroundAt(i, color);
+            tabbedPane.setForegroundAt(i, Color.BLACK);
             tabbedPane.setOpaque(false);
         }
 
@@ -91,6 +96,11 @@ public class ProjectView extends JPanel implements Subscriber {
         } else {
             infoPanel.updateInfo(project, null);
         }
+
+        SwingUtilities.invokeLater(() -> {
+            tabbedPane.updateUI();
+            tabbedPane.repaint();
+        });
 
         revalidate();
         repaint();

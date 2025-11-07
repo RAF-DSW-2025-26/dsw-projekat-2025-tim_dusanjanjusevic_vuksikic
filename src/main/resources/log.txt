@@ -4,3 +4,6 @@
 [ERROR][07.11.2025. 23:08] Mogu se premestati samo slajdovi!
 [INFO][07.11.2025. 23:09] Ne mozete dodati slide na slide!
 [ERROR][07.11.2025. 23:11] Boja već zauzeta!
+[ERROR][07.11.2025. 23:18] Morate selektovati cvor da biste ga obrisali!
+[ERROR][07.11.2025. 23:39] Ime ne moze biti prazno
+[ERROR][07.11.2025. 23:40] Ne mozete obrisati korenski cvor!

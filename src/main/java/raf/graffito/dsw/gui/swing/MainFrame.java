@@ -78,15 +78,22 @@ public class MainFrame extends JFrame implements Subscriber {
             JOptionPane.showMessageDialog(
                     this,
                     message.getContent(),
-                    "Greška",
+                    "Greska",
                     JOptionPane.ERROR_MESSAGE
             );
         } else if (message.getType() == MessageType.INFO) {
             JOptionPane.showMessageDialog(
                     this,
                     message.getContent(),
-                    "Obaveštenje",
+                    "Obavestenje",
                     JOptionPane.INFORMATION_MESSAGE
+            );
+        } else if(message.getType() == MessageType.WARNING){
+            JOptionPane.showMessageDialog(
+                    this,
+                    message.getContent(),
+                    "Upozorenje",
+                    JOptionPane.WARNING_MESSAGE
             );
         }
     }
@@ -125,9 +132,4 @@ public class MainFrame extends JFrame implements Subscriber {
             desktop.repaint();
         });
     }
-
-    public ProjectView getCurrentProjectView() {
-        return currentProjectView;
-    }
-
 }
