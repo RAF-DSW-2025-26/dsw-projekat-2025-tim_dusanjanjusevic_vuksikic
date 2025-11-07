@@ -1,5 +1,6 @@
 package raf.graffito.dsw.core.tree.controller;
 
+import raf.graffito.dsw.core.ApplicationFramework;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 
 import javax.swing.*;
@@ -65,9 +66,28 @@ public class GraffTreeCellEditor extends DefaultTreeCellEditor implements Action
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (!(clickedOn instanceof GraffTreeItem item))
+        if(!(clickedOn instanceof GraffTreeItem item)){
             return;
+        }
 
-        item.setName(e.getActionCommand());
+        String newName = e.getActionCommand().trim();
+        if(newName.isEmpty()){
+            ApplicationFramework.getInstance().getMessageGenerator().error("Ime ne moze biti prazno");
+            return;
+        }
+
+        GraffTreeItem parent = (GraffTreeItem) item.getParent();
+        if(parent != null && parent.getGraffNode() instanceof raf.graffito.dsw.core.GraffNodeComposite composite){
+            for(raf.graffito.dsw.core.GraffNode sibling : composite.getChildren()){
+                if(sibling != item.getGraffNode() && sibling.getName().equalsIgnoreCase(newName)){
+                    ApplicationFramework.getInstance().getMessageGenerator().
+                            error("Vec postoji cvor sa imenom " + newName + " u ovoj grani");
+                    return;
+                }
+            }
+        }
+
+        item.setName(newName);
     }
+
 }
