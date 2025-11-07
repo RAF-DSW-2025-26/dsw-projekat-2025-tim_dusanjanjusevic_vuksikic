@@ -11,10 +11,14 @@ public class ApplicationFramework {
     private static ApplicationFramework applicationFramework;
     private MessageGenerator messageGenerator;
     private GraffRepositoryImplementation graffRepositoryImplementation;
+    private LoggerFactory loggerFactory;
 
     private ApplicationFramework(){
         messageGenerator = new MessageGenerator();
+        loggerFactory = new LoggerFactory();
         graffRepositoryImplementation = new GraffRepositoryImplementation(new Workspace("Workspace"));
+        messageGenerator.subscribe(loggerFactory.createLogger("FILE"));
+        messageGenerator.subscribe(loggerFactory.createLogger("CONSOLE"));
     }
 
     public static ApplicationFramework getInstance(){

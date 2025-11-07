@@ -1,0 +1,6 @@
+[ERROR][07.11.2025. 23:07] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][07.11.2025. 23:08] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][07.11.2025. 23:08] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][07.11.2025. 23:08] Mogu se premestati samo slajdovi!
+[INFO][07.11.2025. 23:09] Ne mozete dodati slide na slide!
+[ERROR][07.11.2025. 23:11] Boja već zauzeta!
