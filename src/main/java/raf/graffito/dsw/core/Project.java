@@ -33,13 +33,13 @@ public class Project extends GraffNodeComposite implements Publisher{
     }
 
 
-    public boolean isValid(){
+    /*public boolean isValid(){
         for(GraffNode child: this.getChildren()){
             if(child instanceof Presentation || child instanceof Slide)
                 return true;
         }
         return false;
-    }
+    }*/
 
     @Override
     public void removeNode(GraffNode node) {
