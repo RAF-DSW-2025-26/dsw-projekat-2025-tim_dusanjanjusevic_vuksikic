@@ -8,8 +8,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
+@Getter
 public class ProjectView extends JPanel implements Subscriber {
-    @Getter
     private final Project project;
     private final JTabbedPane tabbedPane;
     private final Color color;
@@ -118,7 +118,4 @@ public class ProjectView extends JPanel implements Subscriber {
         }
     }
 
-    public JTabbedPane getTabbedPane() {
-        return tabbedPane;
-    }
 }

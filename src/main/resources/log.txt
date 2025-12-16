@@ -4,6 +4,48 @@
 [ERROR][07.11.2025. 23:08] Mogu se premestati samo slajdovi!
 [INFO][07.11.2025. 23:09] Ne mozete dodati slide na slide!
 [ERROR][07.11.2025. 23:11] Boja već zauzeta!
+[ERROR][08.11.2025. 00:14] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][08.11.2025. 00:14] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][08.11.2025. 00:14] Mogu se premestati samo slajdovi!
+[ERROR][08.11.2025. 00:17] Mogu se premestati samo slajdovi!
+[ERROR][08.11.2025. 00:17] Ne mozete obrisati korenski cvor!
+[ERROR][08.11.2025. 00:17] Ime ne moze biti prazno
+[ERROR][08.11.2025. 00:17] Morate selektovati cvor da biste ga obrisali!
+[ERROR][08.11.2025. 00:17] Morate selektovati cvor da biste dodali novi!
 [ERROR][07.11.2025. 23:18] Morate selektovati cvor da biste ga obrisali!
 [ERROR][07.11.2025. 23:39] Ime ne moze biti prazno
 [ERROR][07.11.2025. 23:40] Ne mozete obrisati korenski cvor!
+[ERROR][08.11.2025. 22:13] Ne mozete obrisati korenski cvor!
+[ERROR][08.11.2025. 22:13] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][08.11.2025. 22:14] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][08.11.2025. 22:14] Mogu se premestati samo slajdovi!
+[ERROR][08.11.2025. 22:15] Ne mozete obrisati korenski cvor!
+[ERROR][09.11.2025. 22:54] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][09.11.2025. 22:54] Mogu se premestati samo slajdovi!
+[ERROR][10.11.2025. 11:59] Mogu se premestati samo slajdovi!
+[ERROR][10.11.2025. 11:59] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][10.11.2025. 11:59] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][10.11.2025. 12:00] Boja već zauzeta!
+[ERROR][10.11.2025. 12:00] Boja već zauzeta!
+[ERROR][10.11.2025. 12:00] Boja već zauzeta!
+[ERROR][10.11.2025. 12:01] Morate selektovati cvor da biste dodali novi!
+[ERROR][10.11.2025. 12:03] Mogu se premestati samo slajdovi!
+[INFO][10.11.2025. 16:35] Ne mozete dodati slide na slide!
+[ERROR][10.11.2025. 16:36] Ne mozete obrisati korenski cvor!
+[ERROR][10.11.2025. 16:51] Ne mozete obrisati korenski cvor!
+[ERROR][10.11.2025. 17:53] Mogu se premestati samo slajdovi!
+[ERROR][10.11.2025. 17:53] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[INFO][10.11.2025. 18:09] Ne mozete dodati slide na slide!
+[INFO][10.11.2025. 18:17] Ne mozete dodati slide na slide!
+[ERROR][10.11.2025. 18:18] Vec postoji cvor sa imenom Prezentacija 399 u ovoj grani
+[ERROR][10.11.2025. 19:15] Vec postoji cvor sa imenom Projekat 748 u ovoj grani
+[ERROR][10.11.2025. 19:17] Vec postoji cvor sa imenom Projekat 381 u ovoj grani
+[ERROR][10.11.2025. 19:24] Vec postoji cvor sa imenom Prezentacija 374 u ovoj grani
+[ERROR][10.11.2025. 19:25] Vec postoji cvor sa imenom Slajd 758 u ovoj grani
+[ERROR][16.12.2025. 13:36] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][16.12.2025. 13:36] Mogu se premestati samo slajdovi!
+[ERROR][16.12.2025. 13:36] Vec postoji cvor sa imenom Prezentacija 32 u ovoj grani
+[ERROR][16.12.2025. 15:25] Boja već zauzeta!
+[ERROR][16.12.2025. 16:34] Mogu se premestati samo slajdovi!
+[ERROR][16.12.2025. 16:34] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][16.12.2025. 16:36] Morate selektovati cvor da biste dodali novi!
