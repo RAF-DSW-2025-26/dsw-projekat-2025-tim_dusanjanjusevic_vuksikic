@@ -37,7 +37,6 @@ public class GraffTreeImplementation implements GraffTree{
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 if (e.getClickCount() == 2) {
-                    System.out.println("DOUBLE CLICK");
                     var path = treeView.getSelectionPath();
                     if (path == null) {
                         return;
