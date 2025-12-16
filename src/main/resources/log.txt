@@ -46,3 +46,6 @@
 [ERROR][16.12.2025. 13:36] Mogu se premestati samo slajdovi!
 [ERROR][16.12.2025. 13:36] Vec postoji cvor sa imenom Prezentacija 32 u ovoj grani
 [ERROR][16.12.2025. 15:25] Boja već zauzeta!
+[ERROR][16.12.2025. 16:34] Mogu se premestati samo slajdovi!
+[ERROR][16.12.2025. 16:34] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][16.12.2025. 16:36] Morate selektovati cvor da biste dodali novi!

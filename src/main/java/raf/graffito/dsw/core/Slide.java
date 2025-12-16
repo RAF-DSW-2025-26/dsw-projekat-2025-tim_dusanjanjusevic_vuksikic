@@ -22,12 +22,12 @@ public class Slide extends GraffLeaf implements Publisher{
 
      public void addElement(SlideElement element){
         slideElements.add(element);
-        notify(new Message("Dodan je novi element na slide.", MessageType.INFO));
+        notify(new Message("slide_changed", MessageType.INFO));
      }
 
      public void removeElement(SlideElement element){
         slideElements.remove(element);
-        notify(new Message("Uklonjen je element sa slide-a.", MessageType.INFO));
+        notify(new Message("slide_changed", MessageType.INFO));
      }
 
     @Override
