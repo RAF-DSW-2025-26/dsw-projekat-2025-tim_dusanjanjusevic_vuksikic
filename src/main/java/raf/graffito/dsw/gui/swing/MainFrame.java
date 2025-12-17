@@ -1,5 +1,6 @@
 package raf.graffito.dsw.gui.swing;
 
+import raf.graffito.dsw.controller.ActionManager;
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
@@ -17,6 +18,7 @@ public class MainFrame extends JFrame implements Subscriber {
     private JPanel desktop;
     private JSplitPane splitPane;
     private ProjectView currentProjectView;
+    private final ActionManager actionManager = new ActionManager();
 
     //
     private MainFrame() {
@@ -44,8 +46,9 @@ public class MainFrame extends JFrame implements Subscriber {
         MyMenuBar menu = new MyMenuBar(); // Kreiranje menija
         setJMenuBar(menu); // Postavljanje menija na prozor
 
-        MyToolBar toolBar = new MyToolBar(); // Kreiranje toolbar-a
-        add(toolBar, BorderLayout.NORTH); // Postavljanje toolbar-a na vrh prozora
+        MyToolBar toolBar = new MyToolBar(actionManager);
+        add(toolBar, BorderLayout.NORTH);
+
 
         desktop = new JPanel(new BorderLayout());
 
@@ -132,4 +135,6 @@ public class MainFrame extends JFrame implements Subscriber {
             desktop.repaint();
         });
     }
+
+    public ActionManager getActionManager() { return actionManager; }
 }

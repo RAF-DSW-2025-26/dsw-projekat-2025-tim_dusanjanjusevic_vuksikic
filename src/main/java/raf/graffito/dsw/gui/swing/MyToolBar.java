@@ -6,15 +6,22 @@ import raf.graffito.dsw.controller.ExitAction;
 import javax.swing.*;
 
 public class MyToolBar extends JToolBar {
-    public MyToolBar() {
+    public MyToolBar(ActionManager actionManager) {
         super(HORIZONTAL);
         setFloatable(false);
 
-        ActionManager actionManager = new ActionManager();
         add(actionManager.getExitAction());
         add(actionManager.getAboutUsAction());
         add(actionManager.getNewNodeAction());
         add(actionManager.getRenameNodeAction());
         add(actionManager.getDeleteNodeAction());
+
+        addSeparator();
+
+        add(actionManager.getSetAddLogoModeAction());
+        add(actionManager.getSetSelectModeAction());
+        add(actionManager.getSetMoveModeAction());
+        add(actionManager.getSetDeleteModeAction());
+        add(actionManager.getSetResizeModeAction());
     }
 }

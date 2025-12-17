@@ -4,16 +4,22 @@ import raf.graffito.dsw.core.Message;
 import raf.graffito.dsw.core.Presentation;
 import raf.graffito.dsw.core.Slide;
 import raf.graffito.dsw.core.Subscriber;
+import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PresentationView extends JPanel implements Subscriber {
     private Presentation presentation;
     private ProjectView parentView;
 
-    private SlideView slideView;
+    // ✅ cache po slajdu
+    private final Map<Slide, SlideView> slideViewCache = new HashMap<>();
+    private SlideView currentSlideView;
+
     private ImageLibraryPanel imageLibrary;
 
     public PresentationView(Presentation presentation, ProjectView parentView) {
@@ -22,11 +28,42 @@ public class PresentationView extends JPanel implements Subscriber {
         this.presentation.subscribe(this);
         setLayout(new BorderLayout());
 
-        slideView = new SlideView(presentation.getActiveSlide());
-        add(slideView, BorderLayout.CENTER);
+        // ✅ init current slide view iz cache-a
+        currentSlideView = getOrCreateSlideView(presentation.getActiveSlide());
+        add(currentSlideView, BorderLayout.CENTER);
 
-        imageLibrary = new ImageLibraryPanel(List.of("src/main/resources/images/dusan.png", "src/main/resources/images/vuk.png", "src/main/resources/images/delete.png"));
+        // desno ostaje isto
+        imageLibrary = new ImageLibraryPanel(List.of(
+                "src/main/resources/images/dusan.png",
+                "src/main/resources/images/vuk.png",
+                "src/main/resources/images/delete.png"
+        ));
         add(imageLibrary, BorderLayout.EAST);
+
+        // ✅ postavi active za toolbar
+        SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
+    }
+
+    private SlideView getOrCreateSlideView(Slide slide) {
+        if (slide == null) return new SlideView(null); // fallback, ne bi trebalo često
+        return slideViewCache.computeIfAbsent(slide, SlideView::new);
+    }
+
+    private void switchToSlide(Slide newSlide) {
+        SlideView next = getOrCreateSlideView(newSlide);
+
+        if (currentSlideView == next) return;
+
+        // zameni CENTER komponentu
+        if (currentSlideView != null) remove(currentSlideView);
+        currentSlideView = next;
+        add(currentSlideView, BorderLayout.CENTER);
+
+        revalidate();
+        repaint();
+
+        // ✅ active za toolbar
+        SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
     }
 
     @Override
@@ -37,9 +74,14 @@ public class PresentationView extends JPanel implements Subscriber {
                 parentView.getTabbedPane().setTitleAt(index, presentation.getName());
             }
         }
-        if(message.getContent().equals("active_slide_changed")){
+
+        if (message.getContent().equals("active_slide_changed")) {
             Slide newSlide = presentation.getActiveSlide();
-            slideView.setSlide(newSlide);
+            switchToSlide(newSlide);
         }
+    }
+
+    public SlideView getCurrentSlideView() {
+        return currentSlideView;
     }
 }
