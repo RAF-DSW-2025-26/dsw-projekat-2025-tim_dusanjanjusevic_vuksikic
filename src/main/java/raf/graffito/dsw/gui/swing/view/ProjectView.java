@@ -3,6 +3,8 @@ package raf.graffito.dsw.gui.swing.view;
 import lombok.Getter;
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.decorator.ColorDecorator;
+import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,6 +16,7 @@ public class ProjectView extends JPanel implements Subscriber {
     private final JTabbedPane tabbedPane;
     private final Color color;
     private RightInfoPanel infoPanel;
+    private final java.util.Map<Presentation, PresentationView> presentationViewCache = new java.util.HashMap<>();
 
     public ProjectView(Project project, Color color){
         this.project = project;
@@ -37,7 +40,13 @@ public class ProjectView extends JPanel implements Subscriber {
             int index = tabbedPane.getSelectedIndex();
             Presentation selected = getPresentationAt(project.getChildren(), index);
             infoPanel.updateInfo(project, selected);
+
+            Component comp = tabbedPane.getSelectedComponent();
+            if (comp instanceof PresentationView pv) {
+                SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
+            }
         });
+
     }
 
     private Presentation findFirstPresentation(List<GraffNode> children) {
@@ -62,10 +71,11 @@ public class ProjectView extends JPanel implements Subscriber {
 
     private void rebuildTabs() {
         tabbedPane.removeAll();
+        presentationViewCache.keySet().removeIf(p -> !project.getChildren().contains(p));
         for (GraffNode node : project.getChildren()) {
             if (node instanceof Presentation pres) {
                 ColorDecorator decorator = new ColorDecorator(pres.getName(), pres, color);
-                PresentationView presView = new PresentationView(pres, this);
+                PresentationView presView = presentationViewCache.computeIfAbsent(pres, p -> new PresentationView(p, this));
                 tabbedPane.addTab(pres.getName(), presView);
                 int index = tabbedPane.getTabCount() - 1;
                 tabbedPane.setBackgroundAt(index, decorator.getColor());

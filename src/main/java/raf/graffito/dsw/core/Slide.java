@@ -20,15 +20,35 @@ public class Slide extends GraffLeaf implements Publisher{
         this.subscribers = new ArrayList<>();
     }
 
-     public void addElement(SlideElement element){
+    public void addElement(SlideElement element){
         slideElements.add(element);
         notify(new Message("slide_changed", MessageType.INFO));
-     }
+    }
 
-     public void removeElement(SlideElement element){
+    public void removeElement(SlideElement element){
         slideElements.remove(element);
         notify(new Message("slide_changed", MessageType.INFO));
-     }
+    }
+
+    public void notifySlideChanged() {
+        notify(new Message("slide_changed", MessageType.INFO));
+    }
+
+    public void clearSelection() {
+        for (SlideElement el : slideElements) {
+            el.setSelected(false);
+        }
+        notifySlideChanged();
+    }
+
+    public ArrayList<SlideElement> getSelectedElements() {
+        ArrayList<SlideElement> selected = new ArrayList<>();
+        for (SlideElement el : slideElements) {
+            if (el.isSelected()) selected.add(el);
+        }
+        return selected;
+    }
+
 
     @Override
     public void subscribe(Subscriber s) {
