@@ -12,6 +12,9 @@ public class ActionManager {
     private SetMoveModeAction setMoveModeAction;
     private SetDeleteModeAction setDeleteModeAction;
     private SetResizeModeAction setResizeModeAction;
+    private RotateLeftAction rotateLeftAction;
+    private RotateRightAction rotateRightAction;
+
 
     public ActionManager() {
         this.exitAction = new ExitAction();
@@ -24,6 +27,8 @@ public class ActionManager {
         this.setMoveModeAction = new SetMoveModeAction();
         this.setDeleteModeAction = new SetDeleteModeAction();
         this.setResizeModeAction = new SetResizeModeAction();
+        this.rotateLeftAction = new RotateLeftAction();
+        this.rotateRightAction = new RotateRightAction();
     }
 
 
@@ -65,5 +70,13 @@ public class ActionManager {
 
     public SetResizeModeAction getSetResizeModeAction() {
         return setResizeModeAction;
+    }
+
+    public RotateLeftAction getRotateLeftAction() {
+        return rotateLeftAction;
+    }
+
+    public RotateRightAction getRotateRightAction() {
+        return rotateRightAction;
     }
 }
