@@ -23,5 +23,8 @@ public class MyToolBar extends JToolBar {
         add(actionManager.getSetMoveModeAction());
         add(actionManager.getSetDeleteModeAction());
         add(actionManager.getSetResizeModeAction());
+        add(actionManager.getRotateLeftAction());
+        add(actionManager.getRotateRightAction());
+
     }
 }

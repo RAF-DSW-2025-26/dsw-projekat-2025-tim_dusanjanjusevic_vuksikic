@@ -8,6 +8,14 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
+import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
+import raf.graffito.dsw.core.Slide;
+import raf.graffito.dsw.core.slideElements.ImageElement;
+
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+
 public class ImageLibraryPanel extends JPanel {
 
     private final DefaultListModel<ImageItem> model = new DefaultListModel<>();
@@ -25,6 +33,17 @@ public class ImageLibraryPanel extends JPanel {
         add(new JScrollPane(list), BorderLayout.CENTER);
 
         loadImages(imagePaths);
+
+        list.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // dupli klik je najbezbedniji (da ne ubacuje na svaki click dok samo biraš)
+                if (e.getClickCount() == 2 && SwingUtilities.isLeftMouseButton(e)) {
+                    addSelectedImageToActiveSlide();
+                }
+            }
+        });
+
     }
 
     public void loadImages(List<String> imagePaths) {
@@ -38,6 +57,39 @@ public class ImageLibraryPanel extends JPanel {
     public String getSelectedImagePath() {
         ImageItem item = list.getSelectedValue();
         return item == null ? null : item.path;
+    }
+
+    private void addSelectedImageToActiveSlide() {
+        String path = getSelectedImagePath();
+        if (path == null) return;
+
+        SlideView sv = SlideModeManager.getInstance().getActiveSlideView();
+        if (sv == null) return;
+
+        Slide slide = sv.getSlide();
+        if (slide == null) return;
+
+        // očisti selekciju (opciono, ali je lep UX)
+        slide.clearSelection();
+
+        ImageElement img = new ImageElement();
+        img.setImagePath(path);
+
+        // default dimenzije (možeš promeniti)
+        img.setWidth(140);
+        img.setHeight(100);
+        img.setRotation(0);
+
+        // centar trenutnog pogleda (screen -> world, da radi i kad si zoomovao)
+        Point screenCenter = new Point(sv.getWidth() / 2, sv.getHeight() / 2);
+        Point worldCenter = sv.toWorldPoint(screenCenter);
+
+        img.setX(worldCenter.x - img.getWidth() / 2);
+        img.setY(worldCenter.y - img.getHeight() / 2);
+
+        img.setSelected(true);
+
+        slide.addElement(img); // već notify-uje "slide_changed"
     }
 
 
