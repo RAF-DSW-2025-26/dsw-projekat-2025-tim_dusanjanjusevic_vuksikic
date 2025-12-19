@@ -17,6 +17,7 @@ public class PresentationFactory implements GraffNodeFactory{
         Random random = new Random();
         Slide slide = new Slide("Slajd " + random.nextInt(1001));
         parent.addNode(slide);
+        slide.setParent(parent);
         return slide;
     }
 
