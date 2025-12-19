@@ -24,6 +24,7 @@ public class Project extends GraffNodeComposite implements Publisher{
     public void addNode(GraffNode node) {
         if (node instanceof Slide || node instanceof Presentation) {
             super.getChildren().add(node);
+            node.setParent(this);
             number++;
 
             if (subscribers != null && !subscribers.isEmpty()) {

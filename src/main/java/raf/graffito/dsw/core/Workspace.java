@@ -25,6 +25,7 @@ public class Workspace extends GraffNodeComposite implements GraffNodeFactory {
         int ime = random.nextInt(1001);
         Project project = new Project("Projekat " + ime, "Projekat " + ime, "Autor " + ime);
         parent.addNode(project);
+        project.setParent(parent);
         return project;
     }
 

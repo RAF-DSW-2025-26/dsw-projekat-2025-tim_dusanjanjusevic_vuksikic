@@ -17,6 +17,7 @@ public class Presentation extends GraffNodeComposite{
     public void addNode(GraffNode node) {
         if (node instanceof Slide) {
             super.getChildren().add(node);
+            node.setParent(this);
             if(activeSlide == null){
                 this.activeSlide = (Slide) node;
                 notify(new Message("active_slide_changed", MessageType.INFO));

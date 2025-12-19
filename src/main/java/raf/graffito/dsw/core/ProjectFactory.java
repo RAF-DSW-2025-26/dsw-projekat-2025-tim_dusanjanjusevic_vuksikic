@@ -24,10 +24,12 @@ public class ProjectFactory implements GraffNodeFactory{
         if (selected.equals("presentation")) {
             GraffNode presentation =  new Presentation("Prezentacija " + random.nextInt(1001));
             parent.addNode(presentation);
+            presentation.setParent(parent);
             return presentation;
         } else if (selected.equals("slide")) {
             GraffNode slide =  new Slide("Slajd " + random.nextInt(1001));
             parent.addNode(slide);
+            slide.setParent(parent);
             return slide;
         } else {
             return null;

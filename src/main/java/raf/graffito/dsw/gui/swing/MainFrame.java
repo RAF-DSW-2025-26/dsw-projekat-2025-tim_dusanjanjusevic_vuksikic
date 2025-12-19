@@ -1,13 +1,18 @@
 package raf.graffito.dsw.gui.swing;
 
+import lombok.*;
 import raf.graffito.dsw.controller.ActionManager;
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
+import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 import raf.graffito.dsw.gui.swing.view.ProjectView;
 
 import javax.swing.*;
 import java.awt.*;
+
+@Getter
+@Setter
 public class MainFrame extends JFrame implements Subscriber {
 
     // Buduća polja za sve komponente view-a na glavnom prozoru
@@ -56,6 +61,25 @@ public class MainFrame extends JFrame implements Subscriber {
                 ApplicationFramework.getInstance().getGraffRepositoryImplementation().getWorkspace()
         );
 
+        graffTreeView.addTreeSelectionListener(e -> {
+            Object sel = graffTreeView.getLastSelectedPathComponent();
+            if (!(sel instanceof GraffTreeItem item)) return;
+
+            GraffNode node = item.getGraffNode();
+
+            if (node instanceof Slide slide) {
+                GraffNode parent = slide.getParent();
+                if (parent instanceof Presentation pres) {
+                    pres.setActiveSlide(slide);           // 1) menja current slide u modelu
+                }
+            } else if (node instanceof Presentation pres) {
+                // Ako klikne prezentaciju, prikaži njen active slide (prvi ako null)
+                if (pres.getActiveSlide() == null && !pres.getChildren().isEmpty()) {
+                    pres.setActiveSlide((Slide) pres.getChildren().getFirst());
+                }
+            }
+        });
+
         JScrollPane scroll = new JScrollPane(graffTreeView);
         scroll.setMinimumSize(new Dimension(200,150));
 
@@ -101,18 +125,6 @@ public class MainFrame extends JFrame implements Subscriber {
         }
     }
 
-    public static MainFrame getMainFrame() {
-        return mainFrame;
-    }
-
-    public GraffTree getGraffTree() {
-        return graffTree;
-    }
-
-    public JTree getGraffTreeView() {
-        return graffTreeView;
-    }
-
     public void openProjectView(Project project, Color color) {
         JPanel desktop = (JPanel) splitPane.getRightComponent();
 
@@ -136,5 +148,5 @@ public class MainFrame extends JFrame implements Subscriber {
         });
     }
 
-    public ActionManager getActionManager() { return actionManager; }
 }
+
