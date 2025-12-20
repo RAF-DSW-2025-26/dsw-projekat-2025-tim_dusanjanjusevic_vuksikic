@@ -1,6 +1,8 @@
 package raf.graffito.dsw.gui.swing.controller.slide;
 
 import raf.graffito.dsw.core.Slide;
+import raf.graffito.dsw.core.commands.AddElementCommand;
+import raf.graffito.dsw.core.commands.DeleteElementCommand;
 import raf.graffito.dsw.core.slideElements.LogoElement;
 
 import javax.swing.*;
@@ -30,6 +32,6 @@ public class AddLogoMode extends AbstractSlideMode {
         logo.setX(e.getX() - logo.getWidth() / 2);
         logo.setY(e.getY() - logo.getHeight() / 2);
 
-        slide.addElement(logo);
+        context.getCommandManager().executeCommand(new AddElementCommand(slide, logo));
     }
 }

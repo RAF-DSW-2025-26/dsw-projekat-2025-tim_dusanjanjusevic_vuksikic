@@ -1,13 +1,20 @@
 package raf.graffito.dsw.gui.swing.controller.slide;
 
+import lombok.Getter;
+import lombok.Setter;
+import raf.graffito.dsw.core.commands.CommandManager;
 import raf.graffito.dsw.gui.swing.view.SlideView;
 
 import java.awt.event.*;
 
+
+@Getter
+@Setter
 public class SlideInteractionController implements MouseListener, MouseMotionListener, MouseWheelListener {
 
     private final SlideView slideView;
     private SlideMode mode;
+    private CommandManager commandManager = new CommandManager();
 
     public SlideInteractionController(SlideView slideView) {
         this.slideView = slideView;

@@ -1,5 +1,11 @@
 package raf.graffito.dsw.controller;
 
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class ActionManager {
 
     private ExitAction exitAction;
@@ -14,6 +20,8 @@ public class ActionManager {
     private SetResizeModeAction setResizeModeAction;
     private RotateLeftAction rotateLeftAction;
     private RotateRightAction rotateRightAction;
+    private RedoAction redoAction;
+    private UndoAction undoAction;
 
 
     public ActionManager() {
@@ -29,54 +37,8 @@ public class ActionManager {
         this.setResizeModeAction = new SetResizeModeAction();
         this.rotateLeftAction = new RotateLeftAction();
         this.rotateRightAction = new RotateRightAction();
+        this.redoAction = new RedoAction();
+        this.undoAction = new UndoAction();
     }
 
-
-    public ExitAction getExitAction() {
-        return exitAction;
-    }
-
-    public AboutUsAction getAboutUsAction() {
-        return aboutUsAction;
-    }
-
-    public NewNodeAction getNewNodeAction() {
-        return newNodeAction;
-    }
-
-    public RenameNodeAction getRenameNodeAction() {
-        return renameNodeAction;
-    }
-
-    public DeleteNodeAction getDeleteNodeAction() {
-        return deleteNodeAction;
-    }
-
-    public SetSelectModeAction getSetSelectModeAction() {
-        return setSelectModeAction;
-    }
-
-    public SetAddLogoModeAction getSetAddLogoModeAction() {
-        return setAddLogoModeAction;
-    }
-
-    public SetMoveModeAction getSetMoveModeAction() {
-        return setMoveModeAction;
-    }
-
-    public SetDeleteModeAction getSetDeleteModeAction() {
-        return setDeleteModeAction;
-    }
-
-    public SetResizeModeAction getSetResizeModeAction() {
-        return setResizeModeAction;
-    }
-
-    public RotateLeftAction getRotateLeftAction() {
-        return rotateLeftAction;
-    }
-
-    public RotateRightAction getRotateRightAction() {
-        return rotateRightAction;
-    }
 }

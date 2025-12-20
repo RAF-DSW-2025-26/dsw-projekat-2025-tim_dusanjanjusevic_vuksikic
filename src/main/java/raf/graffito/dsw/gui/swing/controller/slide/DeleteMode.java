@@ -1,6 +1,7 @@
 package raf.graffito.dsw.gui.swing.controller.slide;
 
 import raf.graffito.dsw.core.Slide;
+import raf.graffito.dsw.core.commands.DeleteElementCommand;
 import raf.graffito.dsw.core.slideElements.SlideElement;
 
 import javax.swing.*;
@@ -26,9 +27,8 @@ public class DeleteMode extends AbstractSlideMode {
         if (!selected.isEmpty()) {
             ArrayList<SlideElement> toRemove = new ArrayList<>(selected);
             for (SlideElement el : toRemove) {
-                slide.removeElement(el);
+                context.getCommandManager().executeCommand(new DeleteElementCommand(slide, el));
             }
-            slide.notifySlideChanged();
             return;
         }
 
@@ -37,8 +37,7 @@ public class DeleteMode extends AbstractSlideMode {
         SlideElement hit = hitTest(slide, pWorld);
 
         if (hit != null) {
-            slide.removeElement(hit);
-            slide.notifySlideChanged();
+            context.getCommandManager().executeCommand(new DeleteElementCommand(slide, hit));
         }
     }
 
