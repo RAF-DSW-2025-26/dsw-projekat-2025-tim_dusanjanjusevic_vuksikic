@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
+import raf.graffito.dsw.core.commands.AddElementCommand;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 import raf.graffito.dsw.core.Slide;
 import raf.graffito.dsw.core.slideElements.ImageElement;
@@ -89,7 +90,7 @@ public class ImageLibraryPanel extends JPanel {
 
         img.setSelected(true);
 
-        slide.addElement(img); // već notify-uje "slide_changed"
+        SlideModeManager.getInstance().getActiveController().getCommandManager().executeCommand(new AddElementCommand(slide, img));
     }
 
 
