@@ -29,5 +29,6 @@ public class MyToolBar extends JToolBar {
         add(actionManager.getUndoAction());
         add(actionManager.getCopyAction());
         add(actionManager.getPasteAction());
+        add(actionManager.getLoadImagesAction());
     }
 }

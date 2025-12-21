@@ -33,8 +33,6 @@ public class ImageLibraryPanel extends JPanel {
 
         add(new JScrollPane(list), BorderLayout.CENTER);
 
-        loadImages(imagePaths);
-
         list.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -48,11 +46,12 @@ public class ImageLibraryPanel extends JPanel {
     }
 
     public void loadImages(List<String> imagePaths) {
-        model.clear();
         if (imagePaths == null) return;
         for (String p : imagePaths) {
             model.addElement(new ImageItem(p));
         }
+        list.revalidate();
+        list.repaint();
     }
 
     public String getSelectedImagePath() {

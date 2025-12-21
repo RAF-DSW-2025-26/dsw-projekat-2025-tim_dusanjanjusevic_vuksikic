@@ -1,5 +1,7 @@
 package raf.graffito.dsw.gui.swing.view;
 
+import lombok.Getter;
+import lombok.Setter;
 import raf.graffito.dsw.core.Message;
 import raf.graffito.dsw.core.Presentation;
 import raf.graffito.dsw.core.Slide;
@@ -12,6 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Getter
+@Setter
 public class PresentationView extends JPanel implements Subscriber {
     private Presentation presentation;
     private ProjectView parentView;
@@ -28,16 +32,19 @@ public class PresentationView extends JPanel implements Subscriber {
         this.presentation.subscribe(this);
         setLayout(new BorderLayout());
 
-        // ✅ init current slide view iz cache-a
-        currentSlideView = getOrCreateSlideView(presentation.getActiveSlide());
-        add(currentSlideView, BorderLayout.CENTER);
+        // ✅ 1) prvo napravi imageLibrary pa tek onda add
+        imageLibrary = new ImageLibraryPanel(null);
+        add(imageLibrary, BorderLayout.EAST);
 
-        // desno ostaje isto
-        imageLibrary = new ImageLibraryPanel(List.of(
-                "src/main/resources/images/dusan.png",
-                "src/main/resources/images/vuk.png",
-                "src/main/resources/images/delete.png"
-        ));
+        Slide active = presentation.getActiveSlide();
+        if (active != null) {
+            currentSlideView = getOrCreateSlideView(active);
+            add(currentSlideView, BorderLayout.CENTER);
+            SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
+        }
+        else {
+            add(new Label("Prezentacija nema slajdove"), BorderLayout.CENTER);
+        }
         add(imageLibrary, BorderLayout.EAST);
 
         // ✅ postavi active za toolbar
@@ -45,8 +52,7 @@ public class PresentationView extends JPanel implements Subscriber {
     }
 
     private SlideView getOrCreateSlideView(Slide slide) {
-        if (slide == null) return new SlideView(null); // fallback, ne bi trebalo često
-        return slideViewCache.computeIfAbsent(slide, SlideView::new);
+        return slideViewCache.computeIfAbsent(slide, s -> new SlideView(slide, this));
     }
 
     private void switchToSlide(Slide newSlide) {
@@ -81,7 +87,4 @@ public class PresentationView extends JPanel implements Subscriber {
         }
     }
 
-    public SlideView getCurrentSlideView() {
-        return currentSlideView;
-    }
 }

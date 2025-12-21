@@ -33,6 +33,7 @@ import java.awt.geom.Point2D;
 @Setter
 public class SlideView extends JPanel implements Subscriber {
 
+    private PresentationView presentationView;
     private Slide slide;
     private java.awt.Point marqueeStart;
     private java.awt.Point marqueeEnd;
@@ -51,12 +52,13 @@ public class SlideView extends JPanel implements Subscriber {
     // Controller koji hvata sve mouse događaje i delegira na trenutni mode
     private final SlideInteractionController interactionController;
 
-    public SlideView(Slide slide) {
+    public SlideView(Slide slide, PresentationView presentationView) {
         setPreferredSize(new Dimension(Slide.width, Slide.height));
         setBackground(Color.WHITE);
         setOpaque(true);
 
         setSlide(slide);
+        setPresentationView(presentationView);
 
         this.interactionController = new SlideInteractionController(this);
 

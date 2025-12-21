@@ -17,6 +17,7 @@ public class ProjectView extends JPanel implements Subscriber {
     private final Color color;
     private RightInfoPanel infoPanel;
     private final java.util.Map<Presentation, PresentationView> presentationViewCache = new java.util.HashMap<>();
+    private PresentationView activePresentationView;
 
     public ProjectView(Project project, Color color){
         this.project = project;
@@ -37,16 +38,17 @@ public class ProjectView extends JPanel implements Subscriber {
         rebuildTabs();
 
         tabbedPane.addChangeListener(e -> {
+
             int index = tabbedPane.getSelectedIndex();
-            Presentation selected = getPresentationAt(project.getChildren(), index);
-            infoPanel.updateInfo(project, selected);
+            if (index < 0) return;
 
             Component comp = tabbedPane.getSelectedComponent();
-            if (comp instanceof PresentationView pv) {
-                SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
-            }
-        });
+            if (!(comp instanceof PresentationView pv)) return;
 
+            activePresentationView = pv;
+            infoPanel.updateInfo(project, pv.getPresentation());
+            SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
+        });
     }
 
     private Presentation findFirstPresentation(List<GraffNode> children) {
@@ -82,35 +84,20 @@ public class ProjectView extends JPanel implements Subscriber {
             }
         }
 
-        tabbedPane.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI());
-
-        for (int i = 0; i < tabbedPane.getTabCount(); i++) {
-            tabbedPane.setBackgroundAt(i, color);
-            tabbedPane.setForegroundAt(i, Color.BLACK);
-            tabbedPane.setOpaque(false);
-        }
-
-        int selected = tabbedPane.getSelectedIndex();
-        if (selected >= 0) {
-            tabbedPane.setBackgroundAt(selected, color);
-        }
-
-        SwingUtilities.invokeLater(() -> {
-            tabbedPane.updateUI();
-            tabbedPane.repaint();
-        });
-
+        // ✅ FIX 2: ručno postavi aktivnu prezentaciju
         if (tabbedPane.getTabCount() > 0) {
             tabbedPane.setSelectedIndex(0);
-            infoPanel.updateInfo(project, getPresentationAt(project.getChildren(), 0));
+
+            Component comp = tabbedPane.getSelectedComponent();
+            if (comp instanceof PresentationView pv) {
+                activePresentationView = pv;
+                SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
+                infoPanel.updateInfo(project, pv.getPresentation());
+            }
         } else {
+            activePresentationView = null;
             infoPanel.updateInfo(project, null);
         }
-
-        SwingUtilities.invokeLater(() -> {
-            tabbedPane.updateUI();
-            tabbedPane.repaint();
-        });
 
         revalidate();
         repaint();
