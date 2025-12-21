@@ -27,5 +27,7 @@ public class MyToolBar extends JToolBar {
         add(actionManager.getRotateRightAction());
         add(actionManager.getRedoAction());
         add(actionManager.getUndoAction());
+        add(actionManager.getCopyAction());
+        add(actionManager.getPasteAction());
     }
 }
