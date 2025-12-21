@@ -1,7 +1,10 @@
 package raf.graffito.dsw.gui.swing.controller.slide;
 
 import raf.graffito.dsw.core.Slide;
+import raf.graffito.dsw.core.commands.CommandManager;
+import raf.graffito.dsw.core.commands.ResizeElementCommand;
 import raf.graffito.dsw.core.slideElements.SlideElement;
+import raf.graffito.dsw.gui.swing.view.SlideView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -67,6 +70,24 @@ public class ResizeMode extends AbstractSlideMode {
 
     @Override
     public void mouseReleased(MouseEvent e) {
+
+        if(target == null){
+            anchorWorld = null;
+            return;
+        }
+
+        int endW = target.getWidth();
+        int endH = target.getHeight();
+
+        if(endW != startW || startH != endH){
+            ResizeElementCommand cmd = new ResizeElementCommand(
+                    context.getSlideView().getSlide(),
+                    target,
+                    startW, startH,
+                    endW, endH);
+            context.getCommandManager().addExecutedCommand(cmd);
+        }
+
         target = null;
         anchorWorld = null;
     }

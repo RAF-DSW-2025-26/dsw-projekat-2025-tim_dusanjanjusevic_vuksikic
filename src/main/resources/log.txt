@@ -11,3 +11,4 @@
 [ERROR][09.11.2025. 21:49] Mogu se premestati samo slajdovi!
 [ERROR][17.12.2025. 17:51] Mogu se premestati samo slajdovi!
 [INFO][19.12.2025. 14:27] Ne mozete dodati slide na slide!
+[ERROR][21.12.2025. 10:56] Morate selektovati cvor da biste dodali novi!
