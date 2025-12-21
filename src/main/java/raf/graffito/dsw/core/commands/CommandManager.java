@@ -1,5 +1,6 @@
 package raf.graffito.dsw.core.commands;
 
+import javax.sql.CommonDataSource;
 import java.util.Stack;
 import java.util.Deque;
 
@@ -29,6 +30,13 @@ public class CommandManager {
         Command cmd = redoStack.pop();
         cmd.execute();
         history.push(cmd);
+    }
+
+    public void addExecutedCommand(Command cmd){
+        if(cmd == null) return;
+
+        history.push(cmd);
+        redoStack.clear();
     }
 
 }

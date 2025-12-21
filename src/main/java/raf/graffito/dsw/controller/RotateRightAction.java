@@ -1,6 +1,7 @@
 package raf.graffito.dsw.controller;
 
 import raf.graffito.dsw.core.Slide;
+import raf.graffito.dsw.core.commands.RotateRightElementCommand;
 import raf.graffito.dsw.core.slideElements.SlideElement;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 import raf.graffito.dsw.gui.swing.view.SlideView;
@@ -25,10 +26,7 @@ public class RotateRightAction extends AbstractGraffAction {
         ArrayList<SlideElement> selected = slide.getSelectedElements();
         if (selected.isEmpty()) return;
 
-        for (SlideElement el : selected) {
-            el.setRotation(el.getRotation() + Math.PI / 2);
-        }
-
-        slide.notifySlideChanged();
+        RotateRightElementCommand rotateRight = new RotateRightElementCommand(slide, selected);
+        SlideModeManager.getInstance().getActiveController().getCommandManager().executeCommand(rotateRight);
     }
 }
