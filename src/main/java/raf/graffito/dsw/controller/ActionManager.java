@@ -25,6 +25,7 @@ public class ActionManager {
     private UndoAction undoAction;
     private CopyAction copyAction;
     private PasteAction pasteAction;
+    private LoadImagesAction loadImagesAction;
 
 
     public ActionManager() {
@@ -44,6 +45,7 @@ public class ActionManager {
         this.undoAction = new UndoAction();
         this.copyAction = new CopyAction();
         this.pasteAction = new PasteAction();
+        this.loadImagesAction = new LoadImagesAction();
     }
 
 }
