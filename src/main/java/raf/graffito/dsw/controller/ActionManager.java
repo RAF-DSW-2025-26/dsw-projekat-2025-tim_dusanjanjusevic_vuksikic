@@ -3,6 +3,7 @@ package raf.graffito.dsw.controller;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.graffito.dsw.core.commands.PasteElementCommand;
 
 @Getter
 @Setter
@@ -22,6 +23,8 @@ public class ActionManager {
     private RotateRightAction rotateRightAction;
     private RedoAction redoAction;
     private UndoAction undoAction;
+    private CopyAction copyAction;
+    private PasteAction pasteAction;
 
 
     public ActionManager() {
@@ -39,6 +42,8 @@ public class ActionManager {
         this.rotateRightAction = new RotateRightAction();
         this.redoAction = new RedoAction();
         this.undoAction = new UndoAction();
+        this.copyAction = new CopyAction();
+        this.pasteAction = new PasteAction();
     }
 
 }
