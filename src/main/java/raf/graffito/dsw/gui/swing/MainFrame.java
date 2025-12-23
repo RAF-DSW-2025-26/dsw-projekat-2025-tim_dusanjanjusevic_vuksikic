@@ -48,7 +48,7 @@ public class MainFrame extends JFrame implements Subscriber {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Zatvaranje aplikacije pri zatvaranju prozora
         setTitle("Graffito"); // Naslov prozora
 
-        MyMenuBar menu = new MyMenuBar(); // Kreiranje menija
+        MyMenuBar menu = new MyMenuBar(actionManager); // Kreiranje menija
         setJMenuBar(menu); // Postavljanje menija na prozor
 
         MyToolBar toolBar = new MyToolBar(actionManager);
@@ -147,6 +147,5 @@ public class MainFrame extends JFrame implements Subscriber {
             desktop.repaint();
         });
     }
-
 }
 

@@ -2,12 +2,20 @@ package raf.graffito.dsw.core;
 
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 @Getter
 @Setter
 public class Presentation extends GraffNodeComposite{
 
+    @JsonIgnore
     private Slide activeSlide;
+
+    public Presentation() {
+        super();
+    }
+
 
     public Presentation(String name) {
         super(name);

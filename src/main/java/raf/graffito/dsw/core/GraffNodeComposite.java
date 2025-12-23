@@ -1,12 +1,21 @@
 package raf.graffito.dsw.core;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 //
 public abstract class GraffNodeComposite extends GraffNode implements Publisher{
 
     private List<GraffNode> children;
+    @JsonIgnore
     private List<Subscriber> subscribers;
+
+    protected GraffNodeComposite() {
+        super();
+        this.children = new ArrayList<>();
+        this.subscribers = new ArrayList<>();
+    }
+
 
     public GraffNodeComposite(String name) {
         super(name);

@@ -26,6 +26,9 @@ public class ActionManager {
     private CopyAction copyAction;
     private PasteAction pasteAction;
     private LoadImagesAction loadImagesAction;
+    private OpenProjectAction openProjectAction;
+    private SaveProjectAction saveProjectAction;
+    private SaveAsProjectAction saveAsProjectAction;
 
 
     public ActionManager() {
@@ -46,6 +49,9 @@ public class ActionManager {
         this.copyAction = new CopyAction();
         this.pasteAction = new PasteAction();
         this.loadImagesAction = new LoadImagesAction();
+        this.openProjectAction = new OpenProjectAction();
+        this.saveProjectAction = new SaveProjectAction();
+        this.saveAsProjectAction = new SaveAsProjectAction();
     }
 
 }

@@ -2,6 +2,10 @@ package raf.graffito.dsw.core;
 
 public class GraffLeaf extends GraffNode{
 
+    protected GraffLeaf() {
+        super();
+    }
+
     public GraffLeaf(String name) {
         super(name);
     }
