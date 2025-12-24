@@ -13,3 +13,23 @@
 [INFO][19.12.2025. 14:27] Ne mozete dodati slide na slide!
 [ERROR][21.12.2025. 10:56] Morate selektovati cvor da biste dodali novi!
 [ERROR][21.12.2025. 12:33] Morate selektovati cvor da biste dodali novi!
+[WARNING][23.12.2025. 22:32] Selektuj projekat (ili neki njegov čvor) pa probaj ponovo.
+[WARNING][23.12.2025. 22:32] Selektuj projekat (ili neki njegov čvor) pa probaj ponovo.
+[INFO][24.12.2025. 00:02] Projekat sačuvan: D:\Documents\projekat1.json
+[ERROR][24.12.2025. 00:06] Greška pri učitavanju: Cannot construct instance of `raf.graffito.dsw.core.Project` (no Creators, like default constructor, exist): cannot deserialize from Object value (no delegate- or property-based Creator)
+ at [Source: (sun.awt.shell.Win32ShellFolder2); line: 3, column: 3]
+[ERROR][24.12.2025. 00:08] Greška pri učitavanju: Cannot construct instance of `raf.graffito.dsw.core.Presentation` (although at least one Creator exists): cannot deserialize from Object value (no delegate- or property-based Creator)
+ at [Source: (sun.awt.shell.Win32ShellFolder2); line: 6, column: 5] (through reference chain: raf.graffito.dsw.core.Project["children"]->java.util.ArrayList[0])
+[INFO][24.12.2025. 00:09] Projekat sačuvan: D:\Documents\projekat2.json
+[ERROR][24.12.2025. 00:09] Greška pri učitavanju: Cannot construct instance of `raf.graffito.dsw.core.Presentation` (although at least one Creator exists): cannot deserialize from Object value (no delegate- or property-based Creator)
+ at [Source: (sun.awt.shell.Win32ShellFolder2); line: 6, column: 5] (through reference chain: raf.graffito.dsw.core.Project["children"]->java.util.ArrayList[0])
+[ERROR][24.12.2025. 00:10] Greška pri učitavanju: Cannot construct instance of `raf.graffito.dsw.core.Presentation` (although at least one Creator exists): cannot deserialize from Object value (no delegate- or property-based Creator)
+ at [Source: (sun.awt.shell.Win32ShellFolder2); line: 6, column: 5] (through reference chain: raf.graffito.dsw.core.Project["children"]->java.util.ArrayList[0])
+[INFO][24.12.2025. 00:11] Projekat sačuvan: D:\Documents\projekat3.json
+[ERROR][24.12.2025. 00:11] Greška pri učitavanju: Cannot construct instance of `raf.graffito.dsw.core.Slide` (although at least one Creator exists): cannot deserialize from Object value (no delegate- or property-based Creator)
+ at [Source: (sun.awt.shell.Win32ShellFolder2); line: 9, column: 7] (through reference chain: raf.graffito.dsw.core.Project["children"]->java.util.ArrayList[0]->raf.graffito.dsw.core.Presentation["children"]->java.util.ArrayList[0])
+[INFO][24.12.2025. 00:12] Projekat sačuvan: D:\Documents\projekat4.json
+[INFO][24.12.2025. 00:12] Projekat otvoren: D:\Documents\projekat4.json
+[INFO][24.12.2025. 00:46] Projekat sačuvan: D:\Documents\projekat5.json
+[INFO][24.12.2025. 00:46] Projekat otvoren: D:\Documents\projekat5.json
+[INFO][24.12.2025. 00:50] Projekat otvoren: D:\Documents\projekat5.json

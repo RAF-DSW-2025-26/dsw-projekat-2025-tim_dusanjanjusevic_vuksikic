@@ -2,6 +2,9 @@ package raf.graffito.dsw.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Setter;
+
 
 import lombok.Getter;
 //
@@ -10,7 +13,15 @@ public class Project extends GraffNodeComposite implements Publisher{
     private String title;
     private String author;
     private int number;
-    List<Subscriber> subscribers;
+    private String filePath;
+    private boolean changed = true;
+    @JsonIgnore
+    List<Subscriber> subscribers = new ArrayList<>();
+
+    public Project() {
+        super();
+    }
+
 
     public Project(String name, String title, String author) {
         super(name);
@@ -18,6 +29,7 @@ public class Project extends GraffNodeComposite implements Publisher{
         this.author = author;
         this.number = this.getChildren().size();
         this.subscribers = new ArrayList<>();
+        this.changed = true;
     }
 
     @Override
@@ -26,6 +38,7 @@ public class Project extends GraffNodeComposite implements Publisher{
             super.getChildren().add(node);
             node.setParent(this);
             number++;
+            changed = true;
 
             if (subscribers != null && !subscribers.isEmpty()) {
                 notify(new Message("added_presentation", MessageType.INFO));
@@ -45,6 +58,7 @@ public class Project extends GraffNodeComposite implements Publisher{
     @Override
     public void removeNode(GraffNode node) {
         super.getChildren().remove(node);
+        changed = true;
         notify(new Message("removed_presentation", MessageType.INFO));
     }
 
@@ -59,6 +73,8 @@ public class Project extends GraffNodeComposite implements Publisher{
 
     @Override
     public void subscribe(Subscriber s) {
+        if (subscribers == null) subscribers = new ArrayList<>();
+
         if (s == null) return;
         if (!subscribers.contains(s)) {
             subscribers.add(s);
@@ -70,4 +86,19 @@ public class Project extends GraffNodeComposite implements Publisher{
         subscribers.remove(s);
     }
 
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public boolean isChanged() {
+        return changed;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+    }
+
+    public void setChanged(boolean changed) {
+        this.changed = changed;
+    }
 }

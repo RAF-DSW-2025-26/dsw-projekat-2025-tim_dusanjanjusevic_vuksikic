@@ -1,7 +1,6 @@
 package raf.graffito.dsw.gui.swing;
 
 import raf.graffito.dsw.controller.ActionManager;
-import raf.graffito.dsw.controller.ExitAction;
 
 import javax.swing.*;
 
@@ -9,6 +8,12 @@ public class MyToolBar extends JToolBar {
     public MyToolBar(ActionManager actionManager) {
         super(HORIZONTAL);
         setFloatable(false);
+
+        add(actionManager.getOpenProjectAction());
+        add(actionManager.getSaveProjectAction());
+        add(actionManager.getSaveAsProjectAction());
+
+        addSeparator();
 
         add(actionManager.getExitAction());
         add(actionManager.getAboutUsAction());

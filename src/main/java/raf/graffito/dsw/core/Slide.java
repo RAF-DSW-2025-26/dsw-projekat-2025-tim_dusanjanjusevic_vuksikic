@@ -1,6 +1,7 @@
 package raf.graffito.dsw.core;
 import lombok.*;
 import raf.graffito.dsw.core.slideElements.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.ArrayList;
 
@@ -9,10 +10,16 @@ import java.util.ArrayList;
 public class Slide extends GraffLeaf implements Publisher{
 
     ArrayList<SlideElement> slideElements;
-    ArrayList<Subscriber> subscribers;
+    @JsonIgnore
+    ArrayList<Subscriber> subscribers = new ArrayList<>();
 
     public static final int width = 500;
     public static final int height = 400;
+
+    public Slide() {
+        super();
+    }
+
 
     public Slide(String name){
         super(name);
