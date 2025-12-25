@@ -33,3 +33,5 @@
 [INFO][24.12.2025. 00:46] Projekat sačuvan: D:\Documents\projekat5.json
 [INFO][24.12.2025. 00:46] Projekat otvoren: D:\Documents\projekat5.json
 [INFO][24.12.2025. 00:50] Projekat otvoren: D:\Documents\projekat5.json
+[INFO][24.12.2025. 20:35] Šablon sačuvan: D:\projekatDS1\templates\Projekat 111_20251224_203545.json
+[INFO][24.12.2025. 20:36] Šablon učitan u projekat: Projekat 8

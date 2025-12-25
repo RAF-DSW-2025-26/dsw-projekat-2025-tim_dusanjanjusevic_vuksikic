@@ -29,7 +29,8 @@ public class ActionManager {
     private OpenProjectAction openProjectAction;
     private SaveProjectAction saveProjectAction;
     private SaveAsProjectAction saveAsProjectAction;
-
+    private SaveTemplateAction saveTemplateAction;
+    private LoadTemplateAction loadTemplateAction;
 
     public ActionManager() {
         this.exitAction = new ExitAction();
@@ -52,6 +53,8 @@ public class ActionManager {
         this.openProjectAction = new OpenProjectAction();
         this.saveProjectAction = new SaveProjectAction();
         this.saveAsProjectAction = new SaveAsProjectAction();
+        this.saveTemplateAction = new SaveTemplateAction();
+        this.loadTemplateAction = new LoadTemplateAction();
     }
 
 }

@@ -13,6 +13,10 @@ public class MyMenuBar extends JMenuBar {
         fileMenu.add(actionManager.getOpenProjectAction());
         fileMenu.add(actionManager.getSaveProjectAction());
         fileMenu.add(actionManager.getSaveAsProjectAction());
+        fileMenu.addSeparator();
+        fileMenu.add(actionManager.getSaveTemplateAction());
+        fileMenu.add(actionManager.getLoadTemplateAction());
+
 
         fileMenu.addSeparator();
 
