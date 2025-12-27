@@ -13,18 +13,29 @@ public class Slide extends GraffLeaf implements Publisher{
     @JsonIgnore
     ArrayList<Subscriber> subscribers = new ArrayList<>();
 
-    public static final int width = 500;
-    public static final int height = 400;
+    private int width = 500;
+    private int height = 400;
 
     public Slide() {
         super();
+        // ✅ FIX: inicijalizuj liste i u praznom konstruktoru
+        this.slideElements = new ArrayList<>(); // ✅ FIX
+        this.subscribers = new ArrayList<>();   // ✅ FIX
     }
-
 
     public Slide(String name){
         super(name);
         this.slideElements = new ArrayList<>();
         this.subscribers = new ArrayList<>();
+    }
+
+    // ✅ FIX: centralizovan setter dimenzija (zove ga SlideView na resize)
+    public void setSize(int w, int h) { // ✅ FIX
+        if (w <= 0 || h <= 0) return;   // ✅ FIX: ignorisi nule
+        if (this.width == w && this.height == h) return; // ✅ FIX: bez spamovanja
+        this.width = w;
+        this.height = h;
+        notify(new Message("slide_changed", MessageType.INFO)); // ✅ FIX: repaint/refresh
     }
 
     public void addElement(SlideElement element){

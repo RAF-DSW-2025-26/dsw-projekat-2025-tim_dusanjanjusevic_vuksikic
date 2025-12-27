@@ -31,6 +31,7 @@ public class ActionManager {
     private SaveAsProjectAction saveAsProjectAction;
     private SaveTemplateAction saveTemplateAction;
     private LoadTemplateAction loadTemplateAction;
+    private SwitchCheckSpaceStrategyAction switchCheckSpaceStrategyAction;
 
     public ActionManager() {
         this.exitAction = new ExitAction();
@@ -55,6 +56,7 @@ public class ActionManager {
         this.saveAsProjectAction = new SaveAsProjectAction();
         this.saveTemplateAction = new SaveTemplateAction();
         this.loadTemplateAction = new LoadTemplateAction();
+        this.switchCheckSpaceStrategyAction = new SwitchCheckSpaceStrategyAction();
     }
 
 }

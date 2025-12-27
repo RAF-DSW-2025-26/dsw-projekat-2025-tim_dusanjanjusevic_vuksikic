@@ -43,3 +43,25 @@
 [ERROR][27.12.2025. 10:18] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
 [ERROR][27.12.2025. 10:26] Boja već zauzeta!
 [ERROR][27.12.2025. 10:39] Morate selektovati cvor da biste ga obrisali!
+[ERROR][27.12.2025. 11:29] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][27.12.2025. 11:29] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[INFO][27.12.2025. 13:21] Promenjena strategija provere prostora na: MatrixSpaceCheckStrategy
+[INFO][27.12.2025. 13:21] Promenjena strategija provere prostora na: SumAreaSpaceCheckStrategy
+[INFO][27.12.2025. 13:22] Promenjena strategija provere prostora na: MatrixSpaceCheckStrategy
+[INFO][27.12.2025. 13:23] Promenjena strategija provere prostora na: SumAreaSpaceCheckStrategy
+[INFO][27.12.2025. 13:33] Promenjena strategija provere prostora na: Provera pomocu matrice
+[INFO][27.12.2025. 13:33] Promenjena strategija provere prostora na: Provera pomocu sabiranja povrsina
+[ERROR][27.12.2025. 13:33] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][27.12.2025. 13:33] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][27.12.2025. 13:33] Nema dovoljno slobodnog prostora (min 20%).
+[INFO][27.12.2025. 13:33] Promenjena strategija provere prostora na: Provera pomocu matrice
+[ERROR][27.12.2025. 13:34] Nema dovoljno slobodnog prostora (min 20%).
+[INFO][27.12.2025. 13:34] Promenjena strategija provere prostora na: Provera pomocu sabiranja povrsina
+[INFO][27.12.2025. 13:40] Promenjena strategija provere prostora na: Provera pomocu matrice
+[ERROR][27.12.2025. 13:40] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][27.12.2025. 13:40] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][27.12.2025. 13:40] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][27.12.2025. 13:41] Nema dovoljno slobodnog prostora (min 20%).
+[INFO][27.12.2025. 13:41] Promenjena strategija provere prostora na: Provera pomocu matrice
+[INFO][27.12.2025. 13:41] Promenjena strategija provere prostora na: Provera pomocu sabiranja povrsina
+[ERROR][27.12.2025. 13:41] Nema dovoljno slobodnog prostora (min 20%).

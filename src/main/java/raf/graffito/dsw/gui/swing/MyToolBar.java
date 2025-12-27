@@ -35,5 +35,6 @@ public class MyToolBar extends JToolBar {
         add(actionManager.getCopyAction());
         add(actionManager.getPasteAction());
         add(actionManager.getLoadImagesAction());
+        add(actionManager.getSwitchCheckSpaceStrategyAction());
     }
 }
