@@ -20,6 +20,8 @@ public class PresentationView extends JPanel implements Subscriber {
     private Presentation presentation;
     private ProjectView parentView;
 
+    private JLabel emptyLabel = new JLabel("Prezentacija nema slajdove", SwingConstants.CENTER);
+
     // ✅ cache po slajdu
     private final Map<Slide, SlideView> slideViewCache = new HashMap<>();
     private SlideView currentSlideView;
@@ -32,7 +34,7 @@ public class PresentationView extends JPanel implements Subscriber {
         this.presentation.subscribe(this);
         setLayout(new BorderLayout());
 
-        // ✅ 1) prvo napravi imageLibrary pa tek onda add
+
         imageLibrary = new ImageLibraryPanel(null);
         add(imageLibrary, BorderLayout.EAST);
 
@@ -43,7 +45,7 @@ public class PresentationView extends JPanel implements Subscriber {
             SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
         }
         else {
-            add(new Label("Prezentacija nema slajdove"), BorderLayout.CENTER);
+            add(emptyLabel);
         }
         add(imageLibrary, BorderLayout.EAST);
 
@@ -62,13 +64,14 @@ public class PresentationView extends JPanel implements Subscriber {
 
         // zameni CENTER komponentu
         if (currentSlideView != null) remove(currentSlideView);
+        remove(emptyLabel);
+
         currentSlideView = next;
         add(currentSlideView, BorderLayout.CENTER);
 
         revalidate();
         repaint();
 
-        // ✅ active za toolbar
         SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
     }
 

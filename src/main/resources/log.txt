@@ -13,6 +13,10 @@
 [INFO][19.12.2025. 14:27] Ne mozete dodati slide na slide!
 [ERROR][21.12.2025. 10:56] Morate selektovati cvor da biste dodali novi!
 [ERROR][21.12.2025. 12:33] Morate selektovati cvor da biste dodali novi!
+[ERROR][21.12.2025. 19:57] Ne mozete obrisati korenski cvor!
+[ERROR][21.12.2025. 19:57] Morate selektovati cvor da biste dodali novi!
+[INFO][21.12.2025. 19:58] Ne mozete dodati slide na slide!
+[ERROR][21.12.2025. 19:58] Vec postoji cvor sa imenom Slajd 2 u ovoj grani
 [WARNING][23.12.2025. 22:32] Selektuj projekat (ili neki njegov čvor) pa probaj ponovo.
 [WARNING][23.12.2025. 22:32] Selektuj projekat (ili neki njegov čvor) pa probaj ponovo.
 [INFO][24.12.2025. 00:02] Projekat sačuvan: D:\Documents\projekat1.json
@@ -35,3 +39,7 @@
 [INFO][24.12.2025. 00:50] Projekat otvoren: D:\Documents\projekat5.json
 [INFO][24.12.2025. 20:35] Šablon sačuvan: D:\projekatDS1\templates\Projekat 111_20251224_203545.json
 [INFO][24.12.2025. 20:36] Šablon učitan u projekat: Projekat 8
+[ERROR][26.12.2025. 00:12] Ne mozete obrisati korenski cvor!
+[ERROR][27.12.2025. 10:18] Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!
+[ERROR][27.12.2025. 10:26] Boja već zauzeta!
+[ERROR][27.12.2025. 10:39] Morate selektovati cvor da biste ga obrisali!
