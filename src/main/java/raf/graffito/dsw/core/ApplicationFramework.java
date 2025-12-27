@@ -1,6 +1,7 @@
 package raf.graffito.dsw.core;
 import lombok.Getter;
 import lombok.Setter;
+import raf.graffito.dsw.core.strategy.*;
 import raf.graffito.dsw.gui.swing.MainFrame;
 //
 @Getter
@@ -12,6 +13,7 @@ public class ApplicationFramework {
     private MessageGenerator messageGenerator;
     private GraffRepositoryImplementation graffRepositoryImplementation;
     private LoggerFactory loggerFactory;
+    private final SpaceCheckService spaceCheckService;
 
     private ApplicationFramework(){
         messageGenerator = new MessageGenerator();
@@ -19,6 +21,7 @@ public class ApplicationFramework {
         graffRepositoryImplementation = new GraffRepositoryImplementation(new Workspace("Workspace"));
         messageGenerator.subscribe(loggerFactory.createLogger("FILE"));
         messageGenerator.subscribe(loggerFactory.createLogger("CONSOLE"));
+        spaceCheckService = new SpaceCheckService(new SumAreaSpaceCheckStrategy());
     }
 
     public static ApplicationFramework getInstance(){

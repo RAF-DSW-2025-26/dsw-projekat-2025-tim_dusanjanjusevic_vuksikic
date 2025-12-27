@@ -34,7 +34,6 @@ public class PresentationView extends JPanel implements Subscriber {
         this.presentation.subscribe(this);
         setLayout(new BorderLayout());
 
-
         imageLibrary = new ImageLibraryPanel(null);
         add(imageLibrary, BorderLayout.EAST);
 
@@ -48,9 +47,6 @@ public class PresentationView extends JPanel implements Subscriber {
             add(emptyLabel);
         }
         add(imageLibrary, BorderLayout.EAST);
-
-        // ✅ postavi active za toolbar
-        SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
     }
 
     private SlideView getOrCreateSlideView(Slide slide) {
@@ -58,8 +54,18 @@ public class PresentationView extends JPanel implements Subscriber {
     }
 
     private void switchToSlide(Slide newSlide) {
-        SlideView next = getOrCreateSlideView(newSlide);
+        // ✅ FIX: ako nema slajda -> pokaži label
+        if (newSlide == null) { // ✅ FIX
+            if (currentSlideView != null) remove(currentSlideView);
+            currentSlideView = null;
+            add(emptyLabel, BorderLayout.CENTER);
+            revalidate();
+            repaint();
+            SlideModeManager.getInstance().setActiveSlideView(null);
+            return;
+        }
 
+        SlideView next = getOrCreateSlideView(newSlide);
         if (currentSlideView == next) return;
 
         // zameni CENTER komponentu

@@ -17,6 +17,8 @@ import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.AffineTransform;
@@ -53,7 +55,6 @@ public class SlideView extends JPanel implements Subscriber {
     private final SlideInteractionController interactionController;
 
     public SlideView(Slide slide, PresentationView presentationView) {
-        setPreferredSize(new Dimension(Slide.width, Slide.height));
         setBackground(Color.WHITE);
         setOpaque(true);
 
@@ -74,16 +75,40 @@ public class SlideView extends JPanel implements Subscriber {
             }
         });
 
-
         addMouseListener(this.interactionController);
         addMouseMotionListener(this.interactionController);
         addMouseWheelListener(this.interactionController);
+        // ✅ FIX: kad se panel realno izračuna / promeni – upiši tu veličinu u model Slide
+        addComponentListener(new ComponentAdapter() { // ✅ FIX
+            @Override
+            public void componentResized(ComponentEvent e) {
+                syncSlideSizeToView();
+            }
+
+            @Override
+            public void componentShown(ComponentEvent e) {
+                syncSlideSizeToView();
+            }
+        });
+
+    }
+
+    // ✅ FIX: Slide.width/height == SlideView.getWidth/Height (uvek)
+    private void syncSlideSizeToView() { // ✅ FIX
+        if (slide == null) return;
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return;
+        slide.setSize(w, h); // ✅ FIX
     }
 
     public void setSlide(Slide newSlide) {
         if (this.slide != null) this.slide.unsubscribe(this);
         this.slide = newSlide;
         if (this.slide != null) this.slide.subscribe(this);
+
+        // ✅ FIX: čim dobiješ slide, probaj odmah da sinhronizuješ (ako su dimenzije već poznate)
+        syncSlideSizeToView(); // ✅ FIX
 
         repaint();
     }
