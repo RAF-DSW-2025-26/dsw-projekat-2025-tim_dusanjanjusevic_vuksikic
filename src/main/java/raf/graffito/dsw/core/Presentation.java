@@ -52,9 +52,18 @@ public class Presentation extends GraffNodeComposite{
         notify(new Message("presentation_renamed", MessageType.INFO));
     }
 
+    public Slide getActiveSlide() {
+        if (activeSlide == null && !getChildren().isEmpty()) {
+            GraffNode first = getChildren().getFirst();
+            if (first instanceof Slide s) {
+                activeSlide = s;
+            }
+        }
+        return activeSlide;
+    }
 
     public void setActiveSlide(Slide slide) {
-        if(slide != null && !super.getChildren().contains(slide)) return;
+        if (slide != null && !super.getChildren().contains(slide)) return;
         this.activeSlide = slide;
         notify(new Message("active_slide_changed", MessageType.INFO));
     }
