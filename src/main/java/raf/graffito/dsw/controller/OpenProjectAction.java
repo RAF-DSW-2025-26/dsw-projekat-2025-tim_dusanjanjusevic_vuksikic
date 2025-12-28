@@ -28,7 +28,7 @@ public class OpenProjectAction extends AbstractGraffAction {
         File file = chooser.getSelectedFile();
 
         try {
-            Project loaded = Serializer.getInstance().loadProject(file);
+            Project loaded = ApplicationFramework.getInstance().getSerializer().loadProject(file);
 
 
             if (loaded == null) {

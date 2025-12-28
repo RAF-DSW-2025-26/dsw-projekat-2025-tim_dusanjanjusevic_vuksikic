@@ -51,7 +51,7 @@ public class SaveTemplateAction extends AbstractGraffAction {
         File out = new File(dir, safeFileName(input) + ".json");
 
         try {
-            Serializer.getInstance().saveProject(project, out);
+            ApplicationFramework.getInstance().getSerializer().saveProject(project, out);
             ApplicationFramework.getInstance().getMessageGenerator()
                     .info("Šablon sačuvan: " + out.getAbsolutePath());
         } catch (Exception ex) {

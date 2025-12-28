@@ -3,6 +3,7 @@ package raf.graffito.dsw.gui.swing.view;
 import lombok.Getter;
 import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.decorator.ColorDecorator;
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 
 
@@ -47,7 +48,7 @@ public class ProjectView extends JPanel implements Subscriber {
 
             activePresentationView = pv;
             infoPanel.updateInfo(project, pv.getPresentation());
-            SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
+            MainFrame.getInstance().getSlideModeManager().setActiveSlideView(pv.getCurrentSlideView());
         });
     }
 
@@ -91,7 +92,7 @@ public class ProjectView extends JPanel implements Subscriber {
             Component comp = tabbedPane.getSelectedComponent();
             if (comp instanceof PresentationView pv) {
                 activePresentationView = pv;
-                SlideModeManager.getInstance().setActiveSlideView(pv.getCurrentSlideView());
+                MainFrame.getInstance().getSlideModeManager().setActiveSlideView(pv.getCurrentSlideView());
                 infoPanel.updateInfo(project, pv.getPresentation());
             }
         } else {

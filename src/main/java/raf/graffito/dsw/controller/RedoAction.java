@@ -1,5 +1,6 @@
 package raf.graffito.dsw.controller;
 
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideInteractionController;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 
@@ -12,7 +13,7 @@ public class RedoAction extends AbstractGraffAction{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        SlideInteractionController controller = SlideModeManager.getInstance().getActiveController();
+        SlideInteractionController controller = MainFrame.getInstance().getSlideModeManager().getActiveController();
         if(controller == null) return;
 
         controller.getCommandManager().redo();

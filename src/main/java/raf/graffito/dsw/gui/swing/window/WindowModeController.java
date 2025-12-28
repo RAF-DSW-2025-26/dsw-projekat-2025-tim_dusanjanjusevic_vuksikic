@@ -7,26 +7,15 @@ import javax.swing.*;
 import java.awt.*;
 
 public class WindowModeController {
-
-    private static WindowModeController instance;
-
     private final MainFrame mainFrame;
 
     // normal dimenzija iz trenutka pokretanja (zahtev: Normal je default) :contentReference[oaicite:4]{index=4}
     private final Dimension normalSize;
     private WindowMode currentMode = WindowMode.NORMAL;
 
-    private WindowModeController(MainFrame mainFrame) {
+    public WindowModeController(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
         this.normalSize = mainFrame.getSize();
-    }
-
-    public static void init(MainFrame mainFrame) {
-        if (instance == null) instance = new WindowModeController(mainFrame);
-    }
-
-    public static WindowModeController getInstance() {
-        return instance;
     }
 
     public WindowMode getCurrentMode() {

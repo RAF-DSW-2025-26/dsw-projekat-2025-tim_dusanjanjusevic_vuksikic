@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.List;
 
 import raf.graffito.dsw.core.commands.AddElementCommand;
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 import raf.graffito.dsw.core.Slide;
 import raf.graffito.dsw.core.slideElements.ImageElement;
@@ -63,7 +64,7 @@ public class ImageLibraryPanel extends JPanel {
         String path = getSelectedImagePath();
         if (path == null) return;
 
-        SlideView sv = SlideModeManager.getInstance().getActiveSlideView();
+        SlideView sv = MainFrame.getInstance().getSlideModeManager().getActiveSlideView();
         if (sv == null) return;
 
         Slide slide = sv.getSlide();
@@ -89,7 +90,7 @@ public class ImageLibraryPanel extends JPanel {
 
         img.setSelected(true);
 
-        SlideModeManager.getInstance().getActiveController().getCommandManager().executeCommand(new AddElementCommand(slide, img));
+        MainFrame.getInstance().getSlideModeManager().getActiveController().getCommandManager().executeCommand(new AddElementCommand(slide, img));
     }
 
 

@@ -27,6 +27,9 @@ public class MainFrame extends JFrame implements Subscriber {
     private JSplitPane splitPane;
     private ProjectView currentProjectView;
     private final ActionManager actionManager = new ActionManager();
+    private final SlideModeManager slideModeManager = new SlideModeManager();
+    private WindowModeController windowModeController;
+
 
     //
     private MainFrame() {
@@ -47,8 +50,10 @@ public class MainFrame extends JFrame implements Subscriber {
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
         setSize(screenWidth - 300, screenHeight - 300);
-        WindowModeController.init(this);
-        WindowModeController.getInstance().setMode(WindowMode.NORMAL);
+
+        windowModeController = new WindowModeController(this);
+        windowModeController.setMode(WindowMode.NORMAL);
+
         setLocationRelativeTo(null); // Centriranje prozora na ekranu
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Zatvaranje aplikacije pri zatvaranju prozora
         setTitle("Graffito"); // Naslov prozora
@@ -169,7 +174,7 @@ public class MainFrame extends JFrame implements Subscriber {
             desktop.repaint();
 
             // reset active slide view (da toolbar akcije ne gađaju "mrtav" projekat)
-            SlideModeManager.getInstance().setActiveSlideView(null);
+            MainFrame.getInstance().getSlideModeManager().setActiveSlideView(null);
 
             currentProjectView = null;
         }
