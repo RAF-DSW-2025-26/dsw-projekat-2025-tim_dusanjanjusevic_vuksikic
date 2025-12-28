@@ -20,19 +20,30 @@ public class DeleteNodeAction extends AbstractGraffAction {
         putValue(SHORT_DESCRIPTION, "Delete node");
     }
 
+    @Override
     public void actionPerformed(ActionEvent arg0) {
         JTree tree = MainFrame.getInstance().getGraffTreeView();
         GraffTreeItem selected = (GraffTreeItem) tree.getLastSelectedPathComponent();
 
-        if(selected == null){
-            ApplicationFramework.getInstance().getMessageGenerator().error("Morate selektovati cvor da biste ga obrisali!");
+        if (selected == null) {
+            ApplicationFramework.getInstance().getMessageGenerator()
+                    .error("Morate selektovati cvor da biste ga obrisali!");
             return;
         }
 
-        if(selected.getParent() == null){
-            ApplicationFramework.getInstance().getMessageGenerator().error("Ne mozete obrisati korenski cvor!");
+        if (selected.getParent() == null) {
+            ApplicationFramework.getInstance().getMessageGenerator()
+                    .error("Ne mozete obrisati korenski cvor!");
             return;
         }
+
+        // 🔴 FIX: ako brišemo projekat koji je trenutno otvoren – zatvori ProjectView
+        if (selected.getGraffNode() instanceof raf.graffito.dsw.core.Project project) {
+            MainFrame.getInstance().closeProjectViewIfOpen(project);
+        }
+
+        // normalno brisanje iz tree/modela
         MainFrame.getInstance().getGraffTree().removeNode(selected);
     }
+
 }
