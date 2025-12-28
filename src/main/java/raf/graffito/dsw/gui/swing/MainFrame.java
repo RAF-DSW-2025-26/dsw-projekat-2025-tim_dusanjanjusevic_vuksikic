@@ -6,6 +6,7 @@ import raf.graffito.dsw.core.*;
 import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
+import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 import raf.graffito.dsw.gui.swing.view.ProjectView;
 import raf.graffito.dsw.gui.swing.window.WindowMode;
 import raf.graffito.dsw.gui.swing.window.WindowModeController;
@@ -151,5 +152,28 @@ public class MainFrame extends JFrame implements Subscriber {
             desktop.repaint();
         });
     }
+
+    public void closeProjectViewIfOpen(Project project) {
+        if (project == null) return;
+
+        JPanel desktop = (JPanel) splitPane.getRightComponent();
+
+        if (currentProjectView != null && currentProjectView.getProject() == project) {
+
+            // unsubscribe da ne ostane listener zakačen
+            currentProjectView.getProject().unsubscribe(currentProjectView);
+
+            // očisti desni panel
+            desktop.removeAll();
+            desktop.revalidate();
+            desktop.repaint();
+
+            // reset active slide view (da toolbar akcije ne gađaju "mrtav" projekat)
+            SlideModeManager.getInstance().setActiveSlideView(null);
+
+            currentProjectView = null;
+        }
+    }
+
 }
 
