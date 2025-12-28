@@ -38,7 +38,7 @@ public class LoadImagesAction extends AbstractGraffAction{
             if (f != null) paths.add(f.getAbsolutePath());
         }
 
-        SlideInteractionController controller = SlideModeManager.getInstance().getActiveController();
+        SlideInteractionController controller = MainFrame.getInstance().getSlideModeManager().getActiveController();
         if (controller == null) return;
 
         SlideView sv = controller.getSlideView();

@@ -1,5 +1,6 @@
 package raf.graffito.dsw.gui.swing.view;
 
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.window.WindowMode;
 import raf.graffito.dsw.gui.swing.window.WindowModeController;
 
@@ -17,9 +18,15 @@ public class WindowModeToolPanel extends JPanel {
         group.add(fullscreen);
         group.add(small);
 
-        normal.addActionListener(e -> WindowModeController.getInstance().setMode(WindowMode.NORMAL));
-        fullscreen.addActionListener(e -> WindowModeController.getInstance().setMode(WindowMode.FULLSCREEN));
-        small.addActionListener(e -> WindowModeController.getInstance().setMode(WindowMode.SMALL));
+        normal.addActionListener(e ->
+                MainFrame.getInstance().getWindowModeController().setMode(WindowMode.NORMAL));
+
+        fullscreen.addActionListener(e ->
+                MainFrame.getInstance().getWindowModeController().setMode(WindowMode.FULLSCREEN));
+
+        small.addActionListener(e ->
+                MainFrame.getInstance().getWindowModeController().setMode(WindowMode.SMALL));
+
 
         add(normal);
         add(fullscreen);

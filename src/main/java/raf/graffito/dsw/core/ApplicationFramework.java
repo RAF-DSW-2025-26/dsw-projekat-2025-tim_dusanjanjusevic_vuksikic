@@ -14,6 +14,7 @@ public class ApplicationFramework {
     private GraffRepositoryImplementation graffRepositoryImplementation;
     private LoggerFactory loggerFactory;
     private final SpaceCheckService spaceCheckService;
+    private final Serializer serializer;
 
     private ApplicationFramework(){
         messageGenerator = new MessageGenerator();
@@ -22,6 +23,8 @@ public class ApplicationFramework {
         messageGenerator.subscribe(loggerFactory.createLogger("FILE"));
         messageGenerator.subscribe(loggerFactory.createLogger("CONSOLE"));
         spaceCheckService = new SpaceCheckService(new SumAreaSpaceCheckStrategy());
+
+        serializer = new Serializer();
     }
 
     public static ApplicationFramework getInstance(){

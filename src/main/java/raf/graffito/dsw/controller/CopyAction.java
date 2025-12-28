@@ -2,6 +2,7 @@ package raf.graffito.dsw.controller;
 
 import raf.graffito.dsw.core.Slide;
 import raf.graffito.dsw.core.slideElements.SlideElement;
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideInteractionController;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideMode;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
@@ -17,10 +18,10 @@ public class CopyAction extends AbstractGraffAction{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        SlideInteractionController controller = SlideModeManager.getInstance().getActiveController();
+        SlideInteractionController controller = MainFrame.getInstance().getSlideModeManager().getActiveController();
         if(controller == null) return;
 
-        Slide slide = SlideModeManager.getInstance().getActiveSlideView().getSlide();
+        Slide slide = MainFrame.getInstance().getSlideModeManager().getActiveSlideView().getSlide();
         if(slide == null) return;
 
         ArrayList<SlideElement> selected = slide.getSelectedElements();

@@ -12,10 +12,9 @@ import java.util.List;
 
 public class Serializer {
 
-    private static Serializer instance;
     private final ObjectMapper mapper;
 
-    private Serializer() {
+    public Serializer() {
         mapper = new ObjectMapper();
 
         // Omogući Jackson-u da popuni i polja bez settera (kod vas ima dosta @Getter-only)
@@ -23,11 +22,6 @@ public class Serializer {
 
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
         mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-    }
-
-    public static Serializer getInstance() {
-        if (instance == null) instance = new Serializer();
-        return instance;
     }
 
     public void saveProject(Project project, File file) throws IOException {

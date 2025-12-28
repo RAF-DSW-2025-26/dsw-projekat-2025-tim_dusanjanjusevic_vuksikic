@@ -40,7 +40,7 @@ public class SaveAsProjectAction extends AbstractGraffAction {
         }
 
         try {
-            Serializer.getInstance().saveProject(project, file);
+            ApplicationFramework.getInstance().getSerializer().saveProject(project, file);
             project.setFilePath(file.getAbsolutePath());
             project.setChanged(false);
 

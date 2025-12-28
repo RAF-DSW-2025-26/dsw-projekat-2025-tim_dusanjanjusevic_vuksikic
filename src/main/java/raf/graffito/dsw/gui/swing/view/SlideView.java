@@ -9,6 +9,7 @@ import raf.graffito.dsw.core.slideElements.ImageElement;
 import raf.graffito.dsw.core.slideElements.LogoElement;
 import raf.graffito.dsw.core.slideElements.SlideElement;
 import raf.graffito.dsw.core.slideElements.TextElement;
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SelectMode;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideInteractionController;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
@@ -67,7 +68,7 @@ public class SlideView extends JPanel implements Subscriber {
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                SlideModeManager.getInstance().setActiveSlideView(SlideView.this);
+                MainFrame.getInstance().getSlideModeManager().setActiveSlideView(SlideView.this);
             }
         });
 

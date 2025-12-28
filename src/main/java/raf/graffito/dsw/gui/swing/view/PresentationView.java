@@ -6,6 +6,7 @@ import raf.graffito.dsw.core.Message;
 import raf.graffito.dsw.core.Presentation;
 import raf.graffito.dsw.core.Slide;
 import raf.graffito.dsw.core.Subscriber;
+import raf.graffito.dsw.gui.swing.MainFrame;
 import raf.graffito.dsw.gui.swing.controller.slide.SlideModeManager;
 
 import javax.swing.*;
@@ -41,7 +42,7 @@ public class PresentationView extends JPanel implements Subscriber {
         if (active != null) {
             currentSlideView = getOrCreateSlideView(active);
             add(currentSlideView, BorderLayout.CENTER);
-            SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
+            MainFrame.getInstance().getSlideModeManager().setActiveSlideView(currentSlideView);
         }
         else {
             add(emptyLabel);
@@ -61,7 +62,7 @@ public class PresentationView extends JPanel implements Subscriber {
             add(emptyLabel, BorderLayout.CENTER);
             revalidate();
             repaint();
-            SlideModeManager.getInstance().setActiveSlideView(null);
+            MainFrame.getInstance().getSlideModeManager().setActiveSlideView(null);
             return;
         }
 
@@ -78,7 +79,7 @@ public class PresentationView extends JPanel implements Subscriber {
         revalidate();
         repaint();
 
-        SlideModeManager.getInstance().setActiveSlideView(currentSlideView);
+        MainFrame.getInstance().getSlideModeManager().setActiveSlideView(currentSlideView);
     }
 
     @Override

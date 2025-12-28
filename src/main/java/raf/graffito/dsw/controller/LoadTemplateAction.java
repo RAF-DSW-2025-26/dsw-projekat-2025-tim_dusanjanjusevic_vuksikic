@@ -41,7 +41,7 @@ public class LoadTemplateAction extends AbstractGraffAction {
         File file = chooser.getSelectedFile();
 
         try {
-            Project template = Serializer.getInstance().loadProject(file);
+            Project template = ApplicationFramework.getInstance().getSerializer().loadProject(file);
 
             // stvarni rad: prebacivanje sadržaja
             applyTemplateToProject(template, target);
