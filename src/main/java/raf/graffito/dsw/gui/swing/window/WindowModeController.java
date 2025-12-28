@@ -9,7 +9,6 @@ import java.awt.*;
 public class WindowModeController {
     private final MainFrame mainFrame;
 
-    // normal dimenzija iz trenutka pokretanja (zahtev: Normal je default) :contentReference[oaicite:4]{index=4}
     private final Dimension normalSize;
     private WindowMode currentMode = WindowMode.NORMAL;
 
@@ -32,7 +31,6 @@ public class WindowModeController {
             case FULLSCREEN -> applyFullscreen();
         }
 
-        // Posle promene režima — refit svih SlideView-ova (srazmerno skaliranje) :contentReference[oaicite:5]{index=5}
         SwingUtilities.invokeLater(this::fitAllSlideViews);
     }
 
@@ -71,7 +69,7 @@ public class WindowModeController {
     private void fitInContainer(Container c) {
         for (Component comp : c.getComponents()) {
             if (comp instanceof SlideView sv) {
-                sv.fitToPanel(); // tvoj SlideView već ima ovu metodu
+                sv.fitToPanel();
             } else if (comp instanceof Container child) {
                 fitInContainer(child);
             }

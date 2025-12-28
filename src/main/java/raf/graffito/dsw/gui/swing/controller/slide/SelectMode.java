@@ -88,7 +88,6 @@ public class SelectMode extends AbstractSlideMode {
     }
 
     private SlideElement hitTest(Slide slide, Point p) {
-        // od poslednjeg ka prvom (top-most)
         for (int i = slide.getSlideElements().size() - 1; i >= 0; i--) {
             SlideElement el = slide.getSlideElements().get(i);
             Rectangle r = new Rectangle(el.getX(), el.getY(), el.getWidth(), el.getHeight());

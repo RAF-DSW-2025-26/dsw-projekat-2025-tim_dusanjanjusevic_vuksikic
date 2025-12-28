@@ -58,13 +58,11 @@ public class SlideView extends JPanel implements Subscriber {
         setSlide(slide);
         setPresentationView(presentationView);
 
-        // ✅ fiksna veličina slajda (model)
         setPreferredSize(new Dimension(Slide.WIDTH, Slide.HEIGHT));
 
         this.interactionController = new SlideInteractionController(this);
         this.interactionController.setMode(new SelectMode(this.interactionController));
 
-        // active slideview
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -76,7 +74,6 @@ public class SlideView extends JPanel implements Subscriber {
         addMouseMotionListener(this.interactionController);
         addMouseWheelListener(this.interactionController);
 
-        // view-only refit na resize
         addComponentListener(new ComponentAdapter() {
             @Override public void componentResized(ComponentEvent e) { fitToPanel(); }
             @Override public void componentShown(ComponentEvent e) { fitToPanel(); }
@@ -127,11 +124,9 @@ public class SlideView extends JPanel implements Subscriber {
         double newZoom = clamp(oldZoom * factor, ZOOM_MIN, ZOOM_MAX);
         if (newZoom == oldZoom) return;
 
-        // world tačka ispod miša pre promene zoom-a
         double wx = (mouseScreen.x - offsetX) / oldZoom;
         double wy = (mouseScreen.y - offsetY) / oldZoom;
 
-        // pomeri offset da ostane ispod miša
         offsetX = mouseScreen.x - wx * newZoom;
         offsetY = mouseScreen.y - wy * newZoom;
 
@@ -189,7 +184,6 @@ public class SlideView extends JPanel implements Subscriber {
                 g2.drawRect(x, y, w, h);
                 g2.drawString(text, x + 5, y + 20);
             } else if (el instanceof LogoElement) {
-                // rotaciju radi LogoPainter (da ne bude duplo)
                 //g2.drawRect(x, y, w, h);
                 LogoPainter.drawAsterisk4(g2, x, y, w, h, el.getRotation());
             } else {

@@ -37,17 +37,14 @@ public class OpenProjectAction extends AbstractGraffAction {
                 return;
             }
 
-            // postavi meta
             loaded.setFilePath(file.getAbsolutePath());
             loaded.setChanged(false);
 
-            // ubaci u Workspace model
             Workspace ws = ApplicationFramework.getInstance()
                     .getGraffRepositoryImplementation().getWorkspace();
             ws.addNode(loaded);
             loaded.setParent(ws);
 
-            // ubaci i u JTree (model)
             GraffTreeImplementation tree = (GraffTreeImplementation) MainFrame.getInstance().getGraffTree();
             GraffTreeItem root = (GraffTreeItem) tree.getTreeModel().getRoot();
             GraffTreeItem loadedItem = buildTreeItem(loaded);

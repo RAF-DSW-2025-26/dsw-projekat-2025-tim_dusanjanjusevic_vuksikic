@@ -8,7 +8,6 @@ public abstract class AbstractGraffAction extends AbstractAction{
 
     public AbstractGraffAction(){}
 
-    // Metoda za učitavanje ikonice iz resursa
     protected Icon loadIcon(String path) {
         Icon icon = null;
         URL ImageURL = getClass().getResource(path); // URL služi za pronalaženje resursa unutar JAR fajla ili klase

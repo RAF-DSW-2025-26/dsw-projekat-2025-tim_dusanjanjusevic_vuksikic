@@ -152,20 +152,33 @@ public class GraffTreeImplementation implements GraffTree{
     }
 
     private void handleProjectDoubleClick(Project project) {
-        java.awt.Color chosenColor = javax.swing.JColorChooser.showDialog(null, "Izaberi boju projekta", java.awt.Color.WHITE);
-        if (chosenColor == null) return;
 
-        if (!raf.graffito.dsw.core.ColorRegistry.isAvailable(chosenColor)) {
-            ApplicationFramework.getInstance()
-                    .getMessageGenerator()
-                    .error("Boja već zauzeta!");
+        java.awt.Color chosenColor;
 
-            return;
+        if (project.getColorRGB() != null) {
+            chosenColor = new java.awt.Color(project.getColorRGB(), true);
+        } else {
+            chosenColor = javax.swing.JColorChooser.showDialog(
+                    null, "Izaberi boju projekta", java.awt.Color.WHITE
+            );
+            if (chosenColor == null) return;
+
+            if (!raf.graffito.dsw.core.ColorRegistry.isAvailable(chosenColor)) {
+                ApplicationFramework.getInstance()
+                        .getMessageGenerator()
+                        .error("Boja već zauzeta!");
+                return;
+            }
+
+            project.setColorRGB(chosenColor.getRGB());
         }
 
-        raf.graffito.dsw.core.ColorRegistry.reserve(chosenColor);
+        if (raf.graffito.dsw.core.ColorRegistry.isAvailable(chosenColor)) {
+            raf.graffito.dsw.core.ColorRegistry.reserve(chosenColor);
+        }
 
         raf.graffito.dsw.gui.swing.MainFrame.getInstance().openProjectView(project, chosenColor);
     }
+
 }
 

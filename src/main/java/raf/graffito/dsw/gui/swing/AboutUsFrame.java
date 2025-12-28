@@ -7,7 +7,7 @@ import java.net.URL;
 public class AboutUsFrame extends JFrame{
     public AboutUsFrame() {
         setSize(500, 400);
-        setLocationRelativeTo(MainFrame.getInstance()); // da se otvori u centru glavnog prozora
+        setLocationRelativeTo(MainFrame.getInstance());
         setTitle("O nama");
 
         JPanel mainPanel = new JPanel(new GridLayout(1, 2, 10, 0));
@@ -33,9 +33,9 @@ public class AboutUsFrame extends JFrame{
 
     private Icon loadIcon(String path) {
         Icon icon = null;
-        URL ImageURL = getClass().getResource(path); // URL služi za pronalaženje resursa unutar JAR fajla ili klase
+        URL ImageURL = getClass().getResource(path);
         if (ImageURL != null) {
-            Image img = new ImageIcon(ImageURL).getImage(); // Napravimo Image iz ImageIcon
+            Image img = new ImageIcon(ImageURL).getImage();
             Image newImg = img.getScaledInstance(200, 200, Image.SCALE_DEFAULT);
             icon = new ImageIcon(newImg);
         } else {

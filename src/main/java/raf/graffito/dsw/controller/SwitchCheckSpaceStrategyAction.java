@@ -33,7 +33,6 @@ public class SwitchCheckSpaceStrategyAction extends AbstractGraffAction {
 
         service.setStrategy(next);
 
-        // poruka korisniku (najčistije preko messageGenerator-a)
         ApplicationFramework.getInstance()
                 .getMessageGenerator()
                 .info("Promenjena strategija provere prostora na: " + nextName);

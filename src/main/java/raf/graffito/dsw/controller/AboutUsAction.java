@@ -10,8 +10,8 @@ import javax.swing.*;
 public class AboutUsAction extends AbstractGraffAction{
 
     public AboutUsAction() {
-        putValue(SMALL_ICON, loadIcon("/images/aboutUs.jpeg")); // Postavljanje ikonice
-        putValue(NAME, "O nama"); // Ime akcije
+        putValue(SMALL_ICON, loadIcon("/images/aboutUs.jpeg"));
+        putValue(NAME, "O nama");
         putValue(SHORT_DESCRIPTION, "O nama");
     }
 

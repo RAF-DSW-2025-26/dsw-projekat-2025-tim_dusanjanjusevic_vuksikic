@@ -17,9 +17,6 @@ import java.awt.*;
 @Getter
 @Setter
 public class MainFrame extends JFrame implements Subscriber {
-
-    // Buduća polja za sve komponente view-a na glavnom prozoru
-
     private static MainFrame mainFrame;
     private GraffTree graffTree;
     private JTree graffTreeView;
@@ -45,8 +42,8 @@ public class MainFrame extends JFrame implements Subscriber {
 
     private void initialize() {
         graffTree = new GraffTreeImplementation();
-        Toolkit kit = Toolkit.getDefaultToolkit(); // Toolkit omogućava interakciju sa platformom
-        Dimension screenSize = kit.getScreenSize(); // Veličina ekrana
+        Toolkit kit = Toolkit.getDefaultToolkit();
+        Dimension screenSize = kit.getScreenSize();
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
         setSize(screenWidth - 300, screenHeight - 300);
@@ -54,12 +51,12 @@ public class MainFrame extends JFrame implements Subscriber {
         windowModeController = new WindowModeController(this);
         windowModeController.setMode(WindowMode.NORMAL);
 
-        setLocationRelativeTo(null); // Centriranje prozora na ekranu
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Zatvaranje aplikacije pri zatvaranju prozora
-        setTitle("Graffito"); // Naslov prozora
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setTitle("Graffito");
 
-        MyMenuBar menu = new MyMenuBar(actionManager); // Kreiranje menija
-        setJMenuBar(menu); // Postavljanje menija na prozor
+        MyMenuBar menu = new MyMenuBar(actionManager);
+        setJMenuBar(menu);
 
         MyToolBar toolBar = new MyToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
@@ -80,10 +77,9 @@ public class MainFrame extends JFrame implements Subscriber {
             if (node instanceof Slide slide) {
                 GraffNode parent = slide.getParent();
                 if (parent instanceof Presentation pres) {
-                    pres.setActiveSlide(slide);           // 1) menja current slide u modelu
+                    pres.setActiveSlide(slide);
                 }
             } else if (node instanceof Presentation pres) {
-                // Ako klikne prezentaciju, prikaži njen active slide (prvi ako null)
                 if (pres.getActiveSlide() == null && !pres.getChildren().isEmpty()) {
                     pres.setActiveSlide((Slide) pres.getChildren().getFirst());
                 }
@@ -165,15 +161,12 @@ public class MainFrame extends JFrame implements Subscriber {
 
         if (currentProjectView != null && currentProjectView.getProject() == project) {
 
-            // unsubscribe da ne ostane listener zakačen
             currentProjectView.getProject().unsubscribe(currentProjectView);
 
-            // očisti desni panel
             desktop.removeAll();
             desktop.revalidate();
             desktop.repaint();
 
-            // reset active slide view (da toolbar akcije ne gađaju "mrtav" projekat)
             MainFrame.getInstance().getSlideModeManager().setActiveSlideView(null);
 
             currentProjectView = null;

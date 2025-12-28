@@ -15,7 +15,6 @@ public class MatrixSpaceCheckStrategy implements SpaceCheckStrategy {
 
         boolean[][] occ = new boolean[h][w]; // [y][x]
 
-        // markiraj postojeće elemente
         for (SlideElement el : slide.getSlideElements()) {
             mark(occ, w, h, boundsOf(el));
         }
@@ -37,7 +36,7 @@ public class MatrixSpaceCheckStrategy implements SpaceCheckStrategy {
 
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
-                occ[y][x] = true; // “posećen / zauzet čvor”
+                occ[y][x] = true;
             }
         }
     }

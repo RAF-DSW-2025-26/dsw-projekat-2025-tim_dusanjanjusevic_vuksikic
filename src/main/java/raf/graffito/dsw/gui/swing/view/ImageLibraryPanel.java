@@ -37,7 +37,6 @@ public class ImageLibraryPanel extends JPanel {
         list.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                // dupli klik je najbezbedniji (da ne ubacuje na svaki click dok samo biraš)
                 if (e.getClickCount() == 2 && SwingUtilities.isLeftMouseButton(e)) {
                     addSelectedImageToActiveSlide();
                 }
@@ -70,18 +69,15 @@ public class ImageLibraryPanel extends JPanel {
         Slide slide = sv.getSlide();
         if (slide == null) return;
 
-        // očisti selekciju (opciono, ali je lep UX)
         slide.clearSelection();
 
         ImageElement img = new ImageElement();
         img.setImagePath(path);
 
-        // default dimenzije (možeš promeniti)
         img.setWidth(140);
         img.setHeight(100);
         img.setRotation(0);
 
-        // centar trenutnog pogleda (screen -> world, da radi i kad si zoomovao)
         Point screenCenter = new Point(sv.getWidth() / 2, sv.getHeight() / 2);
         Point worldCenter = sv.toWorldPoint(screenCenter);
 

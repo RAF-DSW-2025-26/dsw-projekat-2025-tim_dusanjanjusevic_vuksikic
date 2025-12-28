@@ -15,6 +15,8 @@ public class Project extends GraffNodeComposite implements Publisher{
     private int number;
     private String filePath;
     private boolean changed = true;
+    private Integer colorRGB;
+
     @JsonIgnore
     List<Subscriber> subscribers = new ArrayList<>();
 
@@ -100,5 +102,8 @@ public class Project extends GraffNodeComposite implements Publisher{
 
     public void setChanged(boolean changed) {
         this.changed = changed;
+    }
+    public void setColorRGB(Integer colorRGB) {
+        this.colorRGB = colorRGB;
     }
 }

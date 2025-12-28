@@ -9,7 +9,6 @@ public class CommandManager {
     private final Stack<Command> history = new Stack<>();
     private final Stack<Command> redoStack = new Stack<>();
 
-    // Standardno: komanda se izvrši SAD, pa ide na undo
     public void executeCommand(Command command) {
         command.execute();
         history.push(command);

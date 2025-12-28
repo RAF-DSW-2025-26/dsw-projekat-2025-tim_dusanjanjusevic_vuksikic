@@ -23,7 +23,6 @@ public class PresentationView extends JPanel implements Subscriber {
 
     private JLabel emptyLabel = new JLabel("Prezentacija nema slajdove", SwingConstants.CENTER);
 
-    // ✅ cache po slajdu
     private final Map<Slide, SlideView> slideViewCache = new HashMap<>();
     private SlideView currentSlideView;
 
@@ -55,8 +54,7 @@ public class PresentationView extends JPanel implements Subscriber {
     }
 
     private void switchToSlide(Slide newSlide) {
-        // ✅ FIX: ako nema slajda -> pokaži label
-        if (newSlide == null) { // ✅ FIX
+        if (newSlide == null) {
             if (currentSlideView != null) remove(currentSlideView);
             currentSlideView = null;
             add(emptyLabel, BorderLayout.CENTER);
@@ -69,7 +67,6 @@ public class PresentationView extends JPanel implements Subscriber {
         SlideView next = getOrCreateSlideView(newSlide);
         if (currentSlideView == next) return;
 
-        // zameni CENTER komponentu
         if (currentSlideView != null) remove(currentSlideView);
         remove(emptyLabel);
 

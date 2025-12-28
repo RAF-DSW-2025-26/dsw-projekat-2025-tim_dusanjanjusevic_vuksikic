@@ -43,10 +43,8 @@ public class LoadTemplateAction extends AbstractGraffAction {
         try {
             Project template = ApplicationFramework.getInstance().getSerializer().loadProject(file);
 
-            // stvarni rad: prebacivanje sadržaja
             applyTemplateToProject(template, target);
 
-            // refresh tree prikaza: rebuild subtree od targeta
             rebuildTreeSubtreeForTarget(selectedItem, target);
 
             ApplicationFramework.getInstance().getMessageGenerator()
@@ -69,29 +67,24 @@ public class LoadTemplateAction extends AbstractGraffAction {
     private void applyTemplateToProject(Project template, Project target) {
         if (template == null || target == null) return;
 
-        // 1) obriši postojeće prezentacije
         if (target.getChildren() != null) {
             target.getChildren().clear();
         }
 
-        // 2) dodaj prezentacije iz template-a
         if (template.getChildren() != null) {
             for (GraffNode child : template.getChildren()) {
                 if (child == null) continue;
 
-                // očekujemo Presentation kao child, ali ne škodi check
                 if (child instanceof Presentation) {
-                    target.addNode(child); // addNode kod vas setuje parent itd.
+                    target.addNode(child);
                 }
             }
         }
 
-        // 3) mark dirty (jer je promenjeno)
         target.setChanged(true);
     }
 
     private void rebuildTreeSubtreeForTarget(GraffTreeItem selectedItem, Project target) {
-        // selectedItem može biti presentation/slide... pa nađi item koji je baš Project u tree-u
         GraffTreeItem projectItem = selectedItem;
         while (projectItem != null && !(projectItem.getGraffNode() instanceof Project)) {
             TreeNode parent = projectItem.getParent();
@@ -99,7 +92,6 @@ public class LoadTemplateAction extends AbstractGraffAction {
         }
         if (projectItem == null) return;
 
-        // rebuild decu u JTree item-u
         projectItem.removeAllChildren();
         if (target.getChildren() != null) {
             for (GraffNode child : target.getChildren()) {
