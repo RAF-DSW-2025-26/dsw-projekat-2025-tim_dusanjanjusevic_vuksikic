@@ -8,7 +8,7 @@ public class SumAreaSpaceCheckStrategy implements SpaceCheckStrategy {
 
     @Override
     public boolean hasEnoughSpace(Slide slide, SlideElement candidate, double minFreeRatio) {
-        long total = (long) slide.getWidth() * (long) slide.getHeight();
+        long total = (long) Slide.WIDTH * (long) slide.HEIGHT;
 
         long used = 0;
         for (SlideElement el : slide.getSlideElements()) {

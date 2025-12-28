@@ -36,5 +36,8 @@ public class MyToolBar extends JToolBar {
         add(actionManager.getPasteAction());
         add(actionManager.getLoadImagesAction());
         add(actionManager.getSwitchCheckSpaceStrategyAction());
+        addSeparator();
+        add(new raf.graffito.dsw.gui.swing.view.WindowModeToolPanel());
+
     }
 }

@@ -7,6 +7,8 @@ import raf.graffito.dsw.core.tree.GraffTree;
 import raf.graffito.dsw.core.tree.GraffTreeImplementation;
 import raf.graffito.dsw.core.tree.model.GraffTreeItem;
 import raf.graffito.dsw.gui.swing.view.ProjectView;
+import raf.graffito.dsw.gui.swing.window.WindowMode;
+import raf.graffito.dsw.gui.swing.window.WindowModeController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -44,6 +46,8 @@ public class MainFrame extends JFrame implements Subscriber {
         int screenHeight = screenSize.height;
         int screenWidth = screenSize.width;
         setSize(screenWidth - 300, screenHeight - 300);
+        WindowModeController.init(this);
+        WindowModeController.getInstance().setMode(WindowMode.NORMAL);
         setLocationRelativeTo(null); // Centriranje prozora na ekranu
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Zatvaranje aplikacije pri zatvaranju prozora
         setTitle("Graffito"); // Naslov prozora
