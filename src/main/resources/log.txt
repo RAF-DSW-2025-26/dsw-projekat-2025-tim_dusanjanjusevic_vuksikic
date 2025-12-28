@@ -78,3 +78,10 @@
 [INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
 [INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
 [INFO][28.12.2025. 19:32] Projekat otvoren: D:\Documents\projekat5.json
+[INFO][28.12.2025. 19:46] Projekat sačuvan: D:\Documents\projekat5.json
+[ERROR][28.12.2025. 19:46] Ne mozete obrisati korenski cvor!
+[INFO][28.12.2025. 19:46] Projekat otvoren: D:\Documents\projekat5.json
+[WARNING][28.12.2025. 19:46] Selektuj projekat (ili neki njegov čvor) pa probaj ponovo.
+[INFO][28.12.2025. 19:47] Projekat sačuvan: D:\Documents\projekat4.json
+[INFO][28.12.2025. 19:47] Projekat otvoren: D:\Documents\projekat4.json
+[ERROR][28.12.2025. 19:47] Boja već zauzeta!

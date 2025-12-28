@@ -22,7 +22,6 @@ public class DeleteMode extends AbstractSlideMode {
         Slide slide = context.getSlideView().getSlide();
         if (slide == null) return;
 
-        // 1) Ako postoji selekcija -> briši sve selektovane
         ArrayList<SlideElement> selected = slide.getSelectedElements();
         if (!selected.isEmpty()) {
             ArrayList<SlideElement> toRemove = new ArrayList<>(selected);
@@ -32,7 +31,6 @@ public class DeleteMode extends AbstractSlideMode {
             return;
         }
 
-        // 2) Ako nema selekcije -> briši element na koji si kliknuo (hit-test u WORLD)
         Point pWorld = context.getSlideView().toWorldPoint(e.getPoint());
         SlideElement hit = hitTest(slide, pWorld);
 
@@ -42,7 +40,6 @@ public class DeleteMode extends AbstractSlideMode {
     }
 
     private SlideElement hitTest(Slide slide, Point pWorld) {
-        // od poslednjeg ka prvom (top-most)
         for (int i = slide.getSlideElements().size() - 1; i >= 0; i--) {
             SlideElement el = slide.getSlideElements().get(i);
             Rectangle r = new Rectangle(el.getX(), el.getY(), el.getWidth(), el.getHeight());

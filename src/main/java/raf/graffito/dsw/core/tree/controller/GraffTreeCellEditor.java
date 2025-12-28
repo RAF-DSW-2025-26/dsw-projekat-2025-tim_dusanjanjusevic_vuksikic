@@ -32,7 +32,7 @@ public class GraffTreeCellEditor extends DefaultTreeCellEditor implements Action
 
             @Override
             public void editingCanceled(ChangeEvent e) {
-                // nije potrebno ništa
+
             }
         });
     }
@@ -58,7 +58,6 @@ public class GraffTreeCellEditor extends DefaultTreeCellEditor implements Action
         if (event instanceof ActionEvent) return true;
 
         if (event instanceof MouseEvent mouseEvent) {
-            // dozvoli edit tek na dupli/tripli klik
             if (mouseEvent.getClickCount() == 3) return true;
         }
         return false;

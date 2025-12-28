@@ -11,7 +11,6 @@ import java.util.ArrayList;
 @Setter
 public class Slide extends GraffLeaf implements Publisher {
 
-    // ✅ stabilne javne konstante (koristi ih View)
     public static final int WIDTH = 500;
     public static final int HEIGHT = 400;
 
@@ -22,12 +21,10 @@ public class Slide extends GraffLeaf implements Publisher {
 
     public Slide() {
         super();
-        // slideElements/subscribers već inicijalizovani gore
     }
 
     public Slide(String name) {
         super(name);
-        // slideElements/subscribers već inicijalizovani gore
     }
 
     private void markProjectChanged() {

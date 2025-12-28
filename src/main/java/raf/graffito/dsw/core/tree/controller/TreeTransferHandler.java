@@ -25,7 +25,7 @@ public class TreeTransferHandler extends TransferHandler {
         draggedParent = (DefaultMutableTreeNode) draggedNode.getParent();
         draggedIndex = draggedParent.getIndex(draggedNode);
 
-        return new StringSelection(draggedNode.toString()); // ne koristimo stvarni objekat
+        return new StringSelection(draggedNode.toString());
     }
 
     @Override
@@ -57,7 +57,6 @@ public class TreeTransferHandler extends TransferHandler {
             return false;
         }
 
-        // 1. Sprečava dodavanje slide-a na slide
         if (oldParent != target.getParent()) {
             ApplicationFramework.getInstance().getMessageGenerator().error("Redosled slajdova mozete menjati samo unutar iste prezentacile/projekta!");
             return false;

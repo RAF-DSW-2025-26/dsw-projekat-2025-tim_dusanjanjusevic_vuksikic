@@ -18,7 +18,7 @@ public class ResizeMode extends AbstractSlideMode {
     private static final int MIN_H = 20;
 
     private SlideElement target;
-    private Point anchorWorld; // anchor u WORLD koordinatama
+    private Point anchorWorld;
     private int startW, startH;
 
     public ResizeMode(SlideInteractionController context) {
@@ -35,12 +35,10 @@ public class ResizeMode extends AbstractSlideMode {
         ArrayList<SlideElement> selected = slide.getSelectedElements();
         if (selected.isEmpty()) return;
 
-        // resize radimo nad prvim selektovanim (minimalna varijanta)
         SlideElement el = selected.get(0);
 
         Point pWorld = context.getSlideView().toWorldPoint(e.getPoint());
 
-        // počinjemo resize samo ako klikneš na donji-desni handle (u WORLD koordinatama)
         if (!isOnBottomRightHandle(el, pWorld)) return;
 
         target = el;

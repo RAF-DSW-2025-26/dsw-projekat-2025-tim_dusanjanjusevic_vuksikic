@@ -37,12 +37,10 @@ public class DeleteNodeAction extends AbstractGraffAction {
             return;
         }
 
-        // 🔴 FIX: ako brišemo projekat koji je trenutno otvoren – zatvori ProjectView
         if (selected.getGraffNode() instanceof raf.graffito.dsw.core.Project project) {
             MainFrame.getInstance().closeProjectViewIfOpen(project);
         }
 
-        // normalno brisanje iz tree/modela
         MainFrame.getInstance().getGraffTree().removeNode(selected);
     }
 

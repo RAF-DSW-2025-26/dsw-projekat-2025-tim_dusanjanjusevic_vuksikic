@@ -17,7 +17,6 @@ public class Serializer {
     public Serializer() {
         mapper = new ObjectMapper();
 
-        // Omogući Jackson-u da popuni i polja bez settera (kod vas ima dosta @Getter-only)
         mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
 
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
@@ -31,7 +30,6 @@ public class Serializer {
     public Project loadProject(File file) throws IOException {
         Project loaded = mapper.readValue(file, Project.class);
 
-        // posle učitavanja obavezno rebuild parent linkova + activeSlide
         rebuildTreeLinks(loaded);
 
         return loaded;
@@ -40,7 +38,6 @@ public class Serializer {
     private void rebuildTreeLinks(Project project) {
         if (project == null) return;
 
-        // Project je GraffNodeComposite pa ima decu
         List<GraffNode> children = project.getChildren();
         if (children == null) return;
 
@@ -74,13 +71,11 @@ public class Serializer {
     private void rebuildPresentation(Presentation p) {
         if (p.getChildren() == null) return;
 
-        // set parent za slajdove
         for (GraffNode child : p.getChildren()) {
             if (child == null) continue;
             child.setParent(p);
         }
 
-        // activeSlide: namerno ga ne čuvamo u JSON, nego ga obnovimo
         if (!p.getChildren().isEmpty() && p.getChildren().getFirst() instanceof Slide s) {
             p.setActiveSlide(s);
         } else {

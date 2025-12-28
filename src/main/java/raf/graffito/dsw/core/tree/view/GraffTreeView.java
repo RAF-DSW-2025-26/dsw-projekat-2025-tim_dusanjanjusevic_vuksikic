@@ -8,11 +8,11 @@ import javax.swing.tree.DefaultTreeModel;
 
 public class GraffTreeView extends JTree {
     public GraffTreeView(DefaultTreeModel defaultTreeModel) {
-        setModel(defaultTreeModel);  // Setujemo model
-        GraffTreeCellRenderer ruTreeCellRenderer = new GraffTreeCellRenderer(); // Kreiramo renderer
+        setModel(defaultTreeModel);
+        GraffTreeCellRenderer ruTreeCellRenderer = new GraffTreeCellRenderer();
         addTreeSelectionListener(new GraffTreeSelectionListener());
         setCellEditor(new GraffTreeCellEditor(this, ruTreeCellRenderer));
-        setCellRenderer(ruTreeCellRenderer); // Postavljamo renderer
+        setCellRenderer(ruTreeCellRenderer);
         setEditable(true);
     }
 }

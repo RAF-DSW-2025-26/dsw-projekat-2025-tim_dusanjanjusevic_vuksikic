@@ -9,7 +9,7 @@ public class SetSelectModeAction extends AbstractGraffAction {
 
     public SetSelectModeAction() {
         putValue(NAME, "Select");
-        // loadIcon("/images/select.png"); // ako imaš
+        // loadIcon("/images/select.png");
     }
 
     @Override

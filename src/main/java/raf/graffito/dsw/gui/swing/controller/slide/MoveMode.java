@@ -33,7 +33,6 @@ public class MoveMode extends AbstractSlideMode {
         Slide slide = context.getSlideView().getSlide();
         if (slide == null) return;
 
-        // Ako nema selekcije, ne radimo ništa (move radi samo nad selektovanim)
         moving = slide.getSelectedElements();
         if (moving.isEmpty()) {
             last = null;
@@ -58,7 +57,6 @@ public class MoveMode extends AbstractSlideMode {
         int dx = now.x - last.x;
         int dy = now.y - last.y;
 
-        // pomeri sve selektovane
         for (SlideElement el : moving) {
             el.setX(el.getX() + dx);
             el.setY(el.getY() + dy);
@@ -66,7 +64,6 @@ public class MoveMode extends AbstractSlideMode {
 
         last = now;
 
-        // repaint
         Slide slide = context.getSlideView().getSlide();
         if (slide != null) slide.notifySlideChanged();
     }
@@ -82,7 +79,6 @@ public class MoveMode extends AbstractSlideMode {
             return;
         }
 
-        // end pozicije
         ArrayList<Integer> endX = new ArrayList<>();
         ArrayList<Integer> endY = new ArrayList<>();
         boolean changed = false;

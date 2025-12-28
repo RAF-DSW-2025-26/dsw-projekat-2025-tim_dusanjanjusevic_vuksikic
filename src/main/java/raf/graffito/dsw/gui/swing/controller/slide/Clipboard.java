@@ -9,26 +9,23 @@ public class Clipboard {
 
     private final List<SlideElement> buffer = new ArrayList<>();
 
-    // COPY
     public void copy(List<SlideElement> selected) {
         buffer.clear();
         if (selected == null) return;
 
         for (SlideElement el : selected) {
-            buffer.add(el.copy());   // Prototype
+            buffer.add(el.copy());
         }
     }
 
-    // koristi se u PasteAction
     public boolean isEmpty() {
         return buffer.isEmpty();
     }
 
-    // PASTE – vraća NOVE kopije
     public List<SlideElement> getCopies() {
         List<SlideElement> copies = new ArrayList<>();
         for (SlideElement el : buffer) {
-            copies.add(el.copy());   // nova instanca svaki put
+            copies.add(el.copy());
         }
         return copies;
     }

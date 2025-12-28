@@ -16,8 +16,6 @@ public class SaveProjectAction extends AbstractGraffAction {
     public SaveProjectAction() {
         putValue(NAME, "Save");
         putValue(SHORT_DESCRIPTION, "Save selected project");
-        // Ako hoćeš ikonicu, dodaj sliku u resources/images pa:
-        // putValue(SMALL_ICON, loadIcon("/images/save.png"));
     }
 
     @Override
@@ -29,7 +27,6 @@ public class SaveProjectAction extends AbstractGraffAction {
             return;
         }
 
-        // ako nije menjano, ne radi ništa (zahtev iz KT2)
         if (!project.isChanged()) {
             ApplicationFramework.getInstance().getMessageGenerator()
                     .info("Nema izmena u projektu - nema potrebe za snimanjem.");
@@ -38,7 +35,6 @@ public class SaveProjectAction extends AbstractGraffAction {
 
         String path = project.getFilePath();
         if (path == null || path.isBlank()) {
-            // Save bez putanje -> ponaša se kao Save As
             doSaveAs(project);
             return;
         }

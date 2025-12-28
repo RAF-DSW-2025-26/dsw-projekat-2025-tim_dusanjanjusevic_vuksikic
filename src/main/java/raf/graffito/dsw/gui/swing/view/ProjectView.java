@@ -85,7 +85,6 @@ public class ProjectView extends JPanel implements Subscriber {
             }
         }
 
-        // ✅ FIX 2: ručno postavi aktivnu prezentaciju
         if (tabbedPane.getTabCount() > 0) {
             tabbedPane.setSelectedIndex(0);
 
