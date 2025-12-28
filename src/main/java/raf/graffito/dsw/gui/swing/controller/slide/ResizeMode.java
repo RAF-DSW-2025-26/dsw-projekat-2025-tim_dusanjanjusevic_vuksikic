@@ -92,14 +92,12 @@ public class ResizeMode extends AbstractSlideMode {
         anchorLocal = null;
     }
 
-    // -------------------- NOVO: LOCAL transform helpers --------------------
-
     private Point toLocalPoint(Point world, SlideElement el) {
         double cx = el.getX() + el.getWidth() / 2.0;
         double cy = el.getY() + el.getHeight() / 2.0;
 
         AffineTransform at = new AffineTransform();
-        at.rotate(-el.getRotation(), cx, cy); // inverse rotacija (world -> local)
+        at.rotate(-el.getRotation(), cx, cy);
 
         Point2D out = at.transform(new Point2D.Double(world.x, world.y), null);
         return new Point((int) Math.round(out.getX()), (int) Math.round(out.getY()));
