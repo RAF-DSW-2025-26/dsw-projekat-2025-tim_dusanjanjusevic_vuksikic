@@ -9,8 +9,8 @@ public class MatrixSpaceCheckStrategy implements SpaceCheckStrategy {
 
     @Override
     public boolean hasEnoughSpace(Slide slide, SlideElement candidate, double minFreeRatio) {
-        int w = slide.getWidth();
-        int h = slide.getHeight();
+        int w = Slide.WIDTH;
+        int h = Slide.HEIGHT;
         long total = (long) w * (long) h;
 
         boolean[][] occ = new boolean[h][w]; // [y][x]

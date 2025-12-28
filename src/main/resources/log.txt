@@ -65,3 +65,4 @@
 [INFO][27.12.2025. 13:41] Promenjena strategija provere prostora na: Provera pomocu matrice
 [INFO][27.12.2025. 13:41] Promenjena strategija provere prostora na: Provera pomocu sabiranja povrsina
 [ERROR][27.12.2025. 13:41] Nema dovoljno slobodnog prostora (min 20%).
+[ERROR][28.12.2025. 17:32] Nema dovoljno slobodnog prostora (min 20%).

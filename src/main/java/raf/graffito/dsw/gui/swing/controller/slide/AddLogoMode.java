@@ -29,8 +29,8 @@ public class AddLogoMode extends AbstractSlideMode {
 
         // centriraj na klik
         Point p = context.getSlideView().toWorldPoint(e.getPoint());
-        logo.setX(e.getX() - logo.getWidth() / 2);
-        logo.setY(e.getY() - logo.getHeight() / 2);
+        logo.setX(p.x - logo.getWidth() / 2);
+        logo.setY(p.y - logo.getHeight() / 2);
 
         context.getCommandManager().executeCommand(new AddElementCommand(slide, logo));
     }

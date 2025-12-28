@@ -1,49 +1,43 @@
 package raf.graffito.dsw.core;
-import lombok.*;
-import raf.graffito.dsw.core.slideElements.*;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Getter;
+import lombok.Setter;
+import raf.graffito.dsw.core.slideElements.SlideElement;
 
 import java.util.ArrayList;
 
 @Getter
 @Setter
-public class Slide extends GraffLeaf implements Publisher{
+public class Slide extends GraffLeaf implements Publisher {
 
-    ArrayList<SlideElement> slideElements;
+    // ✅ stabilne javne konstante (koristi ih View)
+    public static final int WIDTH = 500;
+    public static final int HEIGHT = 400;
+
+    private ArrayList<SlideElement> slideElements = new ArrayList<>();
+
     @JsonIgnore
-    ArrayList<Subscriber> subscribers = new ArrayList<>();
-
-    private int width = 500;
-    private int height = 400;
+    private ArrayList<Subscriber> subscribers = new ArrayList<>();
 
     public Slide() {
         super();
-        // ✅ FIX: inicijalizuj liste i u praznom konstruktoru
-        this.slideElements = new ArrayList<>(); // ✅ FIX
-        this.subscribers = new ArrayList<>();   // ✅ FIX
+        // slideElements/subscribers već inicijalizovani gore
     }
 
-    public Slide(String name){
+    public Slide(String name) {
         super(name);
-        this.slideElements = new ArrayList<>();
-        this.subscribers = new ArrayList<>();
+        // slideElements/subscribers već inicijalizovani gore
     }
 
-    // ✅ FIX: centralizovan setter dimenzija (zove ga SlideView na resize)
-    public void setSize(int w, int h) { // ✅ FIX
-        if (w <= 0 || h <= 0) return;   // ✅ FIX: ignorisi nule
-        if (this.width == w && this.height == h) return; // ✅ FIX: bez spamovanja
-        this.width = w;
-        this.height = h;
-        notify(new Message("slide_changed", MessageType.INFO)); // ✅ FIX: repaint/refresh
-    }
-
-    public void addElement(SlideElement element){
+    public void addElement(SlideElement element) {
+        if (element == null) return;
         slideElements.add(element);
         notify(new Message("slide_changed", MessageType.INFO));
     }
 
-    public void removeElement(SlideElement element){
+    public void removeElement(SlideElement element) {
+        if (element == null) return;
         slideElements.remove(element);
         notify(new Message("slide_changed", MessageType.INFO));
     }
@@ -67,9 +61,9 @@ public class Slide extends GraffLeaf implements Publisher{
         return selected;
     }
 
-
     @Override
     public void subscribe(Subscriber s) {
+        if (s == null) return;
         subscribers.add(s);
     }
 
@@ -80,7 +74,7 @@ public class Slide extends GraffLeaf implements Publisher{
 
     @Override
     public void notify(Message message) {
-        for(Subscriber sub: subscribers){
+        for (Subscriber sub : subscribers) {
             sub.onMessage(message);
         }
     }
