@@ -32,6 +32,8 @@ public class ActionManager {
     private SaveTemplateAction saveTemplateAction;
     private LoadTemplateAction loadTemplateAction;
     private SwitchCheckSpaceStrategyAction switchCheckSpaceStrategyAction;
+    private SetAddTextModeAction setAddTextModeAction;
+
 
     public ActionManager() {
         this.exitAction = new ExitAction();
@@ -57,6 +59,7 @@ public class ActionManager {
         this.saveTemplateAction = new SaveTemplateAction();
         this.loadTemplateAction = new LoadTemplateAction();
         this.switchCheckSpaceStrategyAction = new SwitchCheckSpaceStrategyAction();
+        this.setAddTextModeAction = new SetAddTextModeAction();
     }
 
 }

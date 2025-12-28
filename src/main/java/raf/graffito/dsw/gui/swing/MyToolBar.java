@@ -24,6 +24,7 @@ public class MyToolBar extends JToolBar {
         addSeparator();
 
         add(actionManager.getSetAddLogoModeAction());
+        add(actionManager.getSetAddTextModeAction());
         add(actionManager.getSetSelectModeAction());
         add(actionManager.getSetMoveModeAction());
         add(actionManager.getSetDeleteModeAction());
