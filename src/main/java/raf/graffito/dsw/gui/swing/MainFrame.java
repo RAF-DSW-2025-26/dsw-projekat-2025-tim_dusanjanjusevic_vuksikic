@@ -61,7 +61,6 @@ public class MainFrame extends JFrame implements Subscriber {
         MyToolBar toolBar = new MyToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
 
-
         desktop = new JPanel(new BorderLayout());
 
         graffTreeView = graffTree.generateTree(
