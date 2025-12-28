@@ -30,19 +30,33 @@ public class Slide extends GraffLeaf implements Publisher {
         // slideElements/subscribers već inicijalizovani gore
     }
 
+    private void markProjectChanged() {
+        GraffNodeComposite p = getParent();
+        while (p != null && !(p instanceof Project)) {
+            p = p.getParent();
+        }
+        if (p instanceof Project proj) {
+            proj.setChanged(true);
+        }
+    }
+
+
     public void addElement(SlideElement element) {
         if (element == null) return;
         slideElements.add(element);
+        markProjectChanged();
         notify(new Message("slide_changed", MessageType.INFO));
     }
 
     public void removeElement(SlideElement element) {
         if (element == null) return;
         slideElements.remove(element);
+        markProjectChanged();
         notify(new Message("slide_changed", MessageType.INFO));
     }
 
     public void notifySlideChanged() {
+        markProjectChanged();
         notify(new Message("slide_changed", MessageType.INFO));
     }
 
