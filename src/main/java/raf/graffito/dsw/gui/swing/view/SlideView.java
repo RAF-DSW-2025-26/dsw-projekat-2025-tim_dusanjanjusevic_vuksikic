@@ -189,7 +189,7 @@ public class SlideView extends JPanel implements Subscriber {
                 g2.drawString(text, x + 5, y + 20);
             } else if (el instanceof LogoElement) {
                 // rotaciju radi LogoPainter (da ne bude duplo)
-                g2.drawRect(x, y, w, h);
+                //g2.drawRect(x, y, w, h);
                 LogoPainter.drawAsterisk4(g2, x, y, w, h, el.getRotation());
             } else {
                 g2.rotate(el.getRotation(), cx, cy);
@@ -200,15 +200,15 @@ public class SlideView extends JPanel implements Subscriber {
             g2.setTransform(old);
 
             if (el.isSelected()) {
+                AffineTransform selOld = g2.getTransform();
+                g2.rotate(el.getRotation(), cx, cy);
+
                 Stroke oldStroke = g2.getStroke();
                 g2.setStroke(new BasicStroke(2));
                 g2.drawRect(x - 2, y - 2, w + 4, h + 4);
                 g2.setStroke(oldStroke);
 
-                int hs = 12;
-                int hx = x + w - hs;
-                int hy = y + h - hs;
-                g2.fillRect(hx, hy, hs, hs);
+                g2.setTransform(selOld);
             }
         }
 
