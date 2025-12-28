@@ -69,3 +69,12 @@
 [INFO][28.12.2025. 19:15] Promenjena strategija provere prostora na: Provera pomocu matrice
 [INFO][28.12.2025. 19:15] Promenjena strategija provere prostora na: Provera pomocu sabiranja povrsina
 [INFO][28.12.2025. 19:15] Promenjena strategija provere prostora na: Provera pomocu matrice
+[INFO][28.12.2025. 19:22] Projekat sačuvan: D:\Desktop\PROJEKAAAT.json
+[INFO][28.12.2025. 19:22] Nema izmena u projektu - nema potrebe za snimanjem.
+[INFO][28.12.2025. 19:22] Nema izmena u projektu - nema potrebe za snimanjem.
+[INFO][28.12.2025. 19:22] Projekat sačuvan: D:\Desktop\PROJEKAAAT.json
+[INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
+[INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
+[INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
+[INFO][28.12.2025. 19:32] Projekat sačuvan: D:\Documents\projekat5.json
+[INFO][28.12.2025. 19:32] Projekat otvoren: D:\Documents\projekat5.json
