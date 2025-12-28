@@ -1,14 +1,14 @@
 package raf.graffito.dsw.gui.swing.controller.slide;
 
 import raf.graffito.dsw.core.Slide;
-import raf.graffito.dsw.core.commands.CommandManager;
 import raf.graffito.dsw.core.commands.ResizeElementCommand;
 import raf.graffito.dsw.core.slideElements.SlideElement;
-import raf.graffito.dsw.gui.swing.view.SlideView;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 public class ResizeMode extends AbstractSlideMode {
@@ -18,7 +18,7 @@ public class ResizeMode extends AbstractSlideMode {
     private static final int MIN_H = 20;
 
     private SlideElement target;
-    private Point anchorWorld;
+    private Point anchorLocal;   // <-- promenjeno: anchor u LOCAL prostoru
     private int startW, startH;
 
     public ResizeMode(SlideInteractionController context) {
@@ -38,23 +38,25 @@ public class ResizeMode extends AbstractSlideMode {
         SlideElement el = selected.get(0);
 
         Point pWorld = context.getSlideView().toWorldPoint(e.getPoint());
+        Point pLocal = toLocalPoint(pWorld, el); // <-- NOVO
 
-        if (!isOnBottomRightHandle(el, pWorld)) return;
+        if (!isOnBottomRightHandleLocal(el, pLocal)) return; // <-- NOVO
 
         target = el;
-        anchorWorld = pWorld;
+        anchorLocal = pLocal; // <-- lokalni anchor
         startW = el.getWidth();
         startH = el.getHeight();
     }
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (target == null || anchorWorld == null) return;
+        if (target == null || anchorLocal == null) return;
 
         Point nowWorld = context.getSlideView().toWorldPoint(e.getPoint());
+        Point nowLocal = toLocalPoint(nowWorld, target); // <-- NOVO
 
-        int dx = nowWorld.x - anchorWorld.x;
-        int dy = nowWorld.y - anchorWorld.y;
+        int dx = nowLocal.x - anchorLocal.x; // <-- lokalno
+        int dy = nowLocal.y - anchorLocal.y;
 
         int newW = Math.max(MIN_W, startW + dx);
         int newH = Math.max(MIN_H, startH + dy);
@@ -69,15 +71,15 @@ public class ResizeMode extends AbstractSlideMode {
     @Override
     public void mouseReleased(MouseEvent e) {
 
-        if(target == null){
-            anchorWorld = null;
+        if (target == null) {
+            anchorLocal = null;
             return;
         }
 
         int endW = target.getWidth();
         int endH = target.getHeight();
 
-        if(endW != startW || startH != endH){
+        if (endW != startW || startH != endH) {
             ResizeElementCommand cmd = new ResizeElementCommand(
                     context.getSlideView().getSlide(),
                     target,
@@ -87,13 +89,26 @@ public class ResizeMode extends AbstractSlideMode {
         }
 
         target = null;
-        anchorWorld = null;
+        anchorLocal = null;
     }
 
-    private boolean isOnBottomRightHandle(SlideElement el, Point pWorld) {
+    // -------------------- NOVO: LOCAL transform helpers --------------------
+
+    private Point toLocalPoint(Point world, SlideElement el) {
+        double cx = el.getX() + el.getWidth() / 2.0;
+        double cy = el.getY() + el.getHeight() / 2.0;
+
+        AffineTransform at = new AffineTransform();
+        at.rotate(-el.getRotation(), cx, cy); // inverse rotacija (world -> local)
+
+        Point2D out = at.transform(new Point2D.Double(world.x, world.y), null);
+        return new Point((int) Math.round(out.getX()), (int) Math.round(out.getY()));
+    }
+
+    private boolean isOnBottomRightHandleLocal(SlideElement el, Point pLocal) {
         int hx = el.getX() + el.getWidth() - HANDLE_SIZE;
         int hy = el.getY() + el.getHeight() - HANDLE_SIZE;
         Rectangle handle = new Rectangle(hx, hy, HANDLE_SIZE, HANDLE_SIZE);
-        return handle.contains(pWorld);
+        return handle.contains(pLocal);
     }
 }

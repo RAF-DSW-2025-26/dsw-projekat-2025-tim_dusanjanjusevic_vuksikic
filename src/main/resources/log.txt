@@ -85,3 +85,4 @@
 [INFO][28.12.2025. 19:47] Projekat sačuvan: D:\Documents\projekat4.json
 [INFO][28.12.2025. 19:47] Projekat otvoren: D:\Documents\projekat4.json
 [ERROR][28.12.2025. 19:47] Boja već zauzeta!
+[ERROR][28.12.2025. 21:42] Mogu se premestati samo slajdovi!
